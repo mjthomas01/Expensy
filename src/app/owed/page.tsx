@@ -1,13 +1,27 @@
-import { Users } from "lucide-react";
-import { PlaceholderTabPage } from "@/components/layout/PlaceholderTabPage";
+import { redirect } from "next/navigation";
+import { OwedWorkspace } from "@/components/debts/OwedWorkspace";
+import { loadOwedPageData } from "@/lib/queries/owed";
+import { isAllowedUserEmail } from "@/lib/supabase/env";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
-export default function OwedPage() {
-  return (
-    <PlaceholderTabPage
-      title="Owed"
-      phaseLabel="Phase 4"
-      description="Track money owed to you, money you owe, split expenses, petrol splits, and 'Someone paid for me' entries with two-way net positions."
-      icon={<Users className="h-6 w-6" aria-hidden="true" />}
-    />
-  );
+export const dynamic = "force-dynamic";
+
+interface OwedPageProps {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}
+
+export default async function OwedPage({ searchParams }: OwedPageProps) {
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user || !isAllowedUserEmail(user.email)) {
+    redirect("/login");
+  }
+
+  const resolvedParams = await searchParams;
+  const data = await loadOwedPageData(user.id, resolvedParams);
+
+  return <OwedWorkspace data={data} />;
 }

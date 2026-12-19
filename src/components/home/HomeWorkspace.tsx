@@ -2,10 +2,15 @@
 
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { CheckCircle2, X } from "lucide-react";
 import { BalanceEditModal } from "@/components/accounts/BalanceEditModal";
 import { YourAccountsCard } from "@/components/accounts/YourAccountsCard";
-import { ExpenseFormSheet } from "@/components/expenses/ExpenseFormSheet";
+import {
+  ExpenseFormSheet,
+  type PaidForMeResultSummary,
+} from "@/components/expenses/ExpenseFormSheet";
 import { ExpenseList } from "@/components/expenses/ExpenseList";
+import { PetrolSplitSheet } from "@/components/expenses/PetrolSplitSheet";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { FloatingAddButton } from "@/components/layout/FloatingAddButton";
 import { MonthNavigator } from "@/components/layout/MonthNavigator";
@@ -17,11 +22,12 @@ import {
   type FirstLogPlanPromptData,
 } from "@/components/plan/FirstLogPlanPrompt";
 import { getMonthDateRange } from "@/lib/dates";
+import { formatCents } from "@/lib/money";
 import {
   calculateCategoryPlanRows,
   calculateOverallPlanSummary,
 } from "@/lib/plan";
-import type { HomePageData } from "@/lib/queries/home";
+import type { HomePageData, PetrolSplitView } from "@/lib/queries/home";
 import type { AccountId, Expense } from "@/types/database";
 
 interface HomeWorkspaceProps {
@@ -49,13 +55,24 @@ export function HomeWorkspace({
   const [firstLogPrompt, setFirstLogPrompt] =
     useState<FirstLogPlanPromptData | null>(null);
 
+  // Petrol split sheet state
+  const [isPetrolSplitOpen, setIsPetrolSplitOpen] = useState(false);
+  const [petrolInitialExpenseId, setPetrolInitialExpenseId] = useState<
+    string | null
+  >(null);
+  const [editingPetrolSplit, setEditingPetrolSplit] =
+    useState<PetrolSplitView | null>(null);
+
+  // Paid-for-me feedback banner
+  const [paidForMeNotice, setPaidForMeNotice] =
+    useState<PaidForMeResultSummary | null>(null);
+
   useEffect(() => {
     if (openEditPlanInitially) {
       setIsEditPlanOpen(true);
     }
   }, [openEditPlanInitially]);
 
-  // Clear category filter if the category disappears after a refresh.
   useEffect(() => {
     if (
       selectedCategoryFilterId &&
@@ -121,6 +138,7 @@ export function HomeWorkspace({
 
   const anyModalBlockingFab =
     isExpenseFormOpen ||
+    isPetrolSplitOpen ||
     balanceAccountId !== null ||
     isEditPlanOpen ||
     isAddCategoryOpen ||
@@ -159,6 +177,48 @@ export function HomeWorkspace({
           </section>
         ) : null}
 
+        {paidForMeNotice ? (
+          <section
+            role="status"
+            className="flex items-start justify-between gap-2 rounded-2xl border border-[var(--semantic-positive)]/30 bg-[var(--semantic-positive-bg)] p-3.5 text-[13px] text-[var(--semantic-positive)]"
+          >
+            <div className="flex items-start gap-2">
+              <CheckCircle2
+                className="mt-0.5 h-4 w-4 shrink-0"
+                aria-hidden="true"
+              />
+              <p className="tabular-nums leading-snug">
+                Saved{" "}
+                <span className="font-semibold">
+                  {formatCents(
+                    paidForMeNotice.totalAmountCents,
+                    data.currencyCode,
+                  )}
+                </span>{" "}
+                paid by{" "}
+                <span className="font-semibold">
+                  {paidForMeNotice.personName}
+                </span>
+                .
+                {paidForMeNotice.clearedCents > 0
+                  ? ` Cleared ${formatCents(paidForMeNotice.clearedCents, data.currencyCode)} owed to you.`
+                  : ""}
+                {paidForMeNotice.overflowCents > 0
+                  ? ` Added ${formatCents(paidForMeNotice.overflowCents, data.currencyCode)} to You owe.`
+                  : ""}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setPaidForMeNotice(null)}
+              aria-label="Dismiss"
+              className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-lg hover:bg-black/5"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </section>
+        ) : null}
+
         <YourAccountsCard
           accounts={data.accounts}
           bothAccountsInitialized={data.bothAccountsInitialized}
@@ -179,14 +239,26 @@ export function HomeWorkspace({
 
         <ExpenseList
           expenses={data.expenses}
+          expenseDetails={data.expenseDetails}
           categories={data.categories}
           currencyCode={data.currencyCode}
           selectedMonthKey={data.selectedMonthKey}
           selectedCategoryFilterId={selectedCategoryFilterId}
+          hasAnyPetrolExpenses={data.petrolExpenseOptions.length > 0}
           onSelectCategoryFilter={setSelectedCategoryFilterId}
           onEditExpense={(expense) => {
             setEditingExpense(expense);
             setIsExpenseFormOpen(true);
+          }}
+          onOpenPetrolSplit={(petrolExpenseId) => {
+            setEditingPetrolSplit(null);
+            setPetrolInitialExpenseId(petrolExpenseId ?? null);
+            setIsPetrolSplitOpen(true);
+          }}
+          onEditPetrolSplit={(petrolSplit) => {
+            setPetrolInitialExpenseId(petrolSplit.petrolExpenseId);
+            setEditingPetrolSplit(petrolSplit);
+            setIsPetrolSplitOpen(true);
           }}
           onDeleted={refreshData}
         />
@@ -229,8 +301,12 @@ export function HomeWorkspace({
       <ExpenseFormSheet
         isOpen={isExpenseFormOpen}
         editingExpense={editingExpense}
+        editingExpenseMeta={
+          editingExpense ? (data.expenseDetails[editingExpense.id] ?? null) : null
+        }
         categories={data.categories}
         accounts={data.accounts}
+        people={data.people}
         currencyCode={data.currencyCode}
         defaultDate={defaultExpenseDate}
         initialCategoryId={selectedCategoryFilterId}
@@ -240,6 +316,23 @@ export function HomeWorkspace({
         }}
         onSaved={refreshData}
         onFirstLogPrompt={(prompt) => setFirstLogPrompt(prompt)}
+        onPaidForMeSaved={(summary) => setPaidForMeNotice(summary)}
+      />
+
+      <PetrolSplitSheet
+        isOpen={isPetrolSplitOpen}
+        petrolExpenseOptions={data.petrolExpenseOptions}
+        people={data.people}
+        currencyCode={data.currencyCode}
+        defaultDate={data.todayDublin}
+        initialPetrolExpenseId={petrolInitialExpenseId}
+        editingPetrolSplit={editingPetrolSplit}
+        onClose={() => {
+          setIsPetrolSplitOpen(false);
+          setEditingPetrolSplit(null);
+          setPetrolInitialExpenseId(null);
+        }}
+        onSaved={refreshData}
       />
 
       <FirstLogPlanPrompt

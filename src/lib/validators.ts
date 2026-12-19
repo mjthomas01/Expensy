@@ -67,3 +67,34 @@ export const addCategorySchema = z.object({
 });
 
 export type AddCategoryInput = z.infer<typeof addCategorySchema>;
+
+export const debtDirectionSchema = z.enum(["owed_to_you", "you_owe"]);
+
+export const manualDebtSchema = z.object({
+  direction: debtDirectionSchema,
+  description: z
+    .string()
+    .trim()
+    .min(1, "Enter what this amount is for.")
+    .max(180, "Description must be 180 characters or fewer."),
+  date: z
+    .string()
+    .trim()
+    .refine((value) => isValidISODate(value), "Choose a valid date."),
+  amount: positiveAmountStringSchema,
+});
+
+export type ManualDebtInput = z.infer<typeof manualDebtSchema>;
+
+export const paidForMeExpenseSchema = z.object({
+  amount: positiveAmountStringSchema,
+  categoryId: z.string().uuid("Select a category."),
+  date: z
+    .string()
+    .trim()
+    .refine((value) => isValidISODate(value), "Choose a valid date."),
+  note: z.string().trim().max(240, "Note must be 240 characters or fewer."),
+});
+
+export type PaidForMeExpenseInput = z.infer<typeof paidForMeExpenseSchema>;
+

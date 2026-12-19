@@ -49,11 +49,11 @@ Work strictly **one phase at a time** in order. Complete every acceptance criter
 ---
 
 ## Phase 4: Splits, Petrol Splits, "Someone Paid for Me", Owed to You & You Owe
-- [ ] Build reusable **`PersonDropdown`** component (existing names from splits/debts, `+ Add a new name...` inline text box, `Use an existing name` switch-back, automatic exclusion of names already picked in sibling rows).
-- [ ] Add **Split with others** mode inside Expense Form: full amount, own share, friends' shares, **Equal-split helper button**, and **Personal + common items helper**.
-- [ ] Build **Petrol Split sheet** (linked to a chosen Petrol expense defaulting to most recent fill-up, individual friend amounts, validation `<= petrol expense amount`, zero account movement, edit/delete reversal).
-- [ ] Add **"Someone paid for me"** mode inside Expense Form AND as per-person **`"[Name] paid for me"`** buttons inside *Owed to you*.
-- [ ] Build **Owed page** (`/owed`) with **Owed to you** and **You owe** views:
+- [x] Build reusable **`PersonDropdown`** component (existing names from splits/debts, `+ Add a new name...` inline text box, `Use an existing name` switch-back, automatic exclusion of names already picked in sibling rows).
+- [x] Add **Split with others** mode inside Expense Form: full amount, own share, friends' shares, **Equal-split helper button**, and **Personal + common items helper**.
+- [x] Build **Petrol Split sheet** (linked to a chosen Petrol expense defaulting to most recent fill-up, individual friend amounts, validation `<= petrol expense amount`, zero account movement, edit/delete reversal).
+- [x] Add **"Someone paid for me"** mode inside Expense Form AND as per-person **`"[Name] paid for me"`** buttons inside *Owed to you*.
+- [x] Build **Owed page** (`/owed`) with **Owed to you** and **You owe** views:
   - Totals, per-person summaries, individual items, manual entry add/edit/delete
   - Two-way **Net Position** badge/banner whenever balances exist both ways for a person
   - Mark paid (full or partial) and **Mark all paid per person** — always asking for **AIB or Revolut** before saving
