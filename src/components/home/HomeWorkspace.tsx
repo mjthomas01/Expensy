@@ -50,18 +50,29 @@ import type {
 interface HomeWorkspaceProps {
   data: HomePageData;
   openEditPlanInitially?: boolean;
+  initialCategoryFilterId?: string | null;
 }
 
 export function HomeWorkspace({
   data,
   openEditPlanInitially = false,
+  initialCategoryFilterId = null,
 }: HomeWorkspaceProps) {
   const router = useRouter();
   const [isNavigating, startTransition] = useTransition();
 
+  const resolvedInitialCategoryId = useMemo(() => {
+    if (!initialCategoryFilterId) {
+      return null;
+    }
+    return data.categories.some((cat) => cat.id === initialCategoryFilterId)
+      ? initialCategoryFilterId
+      : null;
+  }, [initialCategoryFilterId, data.categories]);
+
   const [selectedCategoryFilterId, setSelectedCategoryFilterId] = useState<
     string | null
-  >(null);
+  >(resolvedInitialCategoryId);
   const [balanceAccountId, setBalanceAccountId] = useState<AccountId | null>(
     null,
   );
@@ -107,6 +118,10 @@ export function HomeWorkspace({
       setIsEditPlanOpen(true);
     }
   }, [openEditPlanInitially]);
+
+  useEffect(() => {
+    setSelectedCategoryFilterId(resolvedInitialCategoryId);
+  }, [resolvedInitialCategoryId]);
 
   useEffect(() => {
     if (

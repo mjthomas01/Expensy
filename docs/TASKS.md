@@ -80,7 +80,7 @@ Work strictly **one phase at a time** in order. Complete every acceptance criter
 ---
 
 ## Phase 6: Monthly Summary & Interactive Charts (In-App Only)
-- [ ] Build `/summary` page respecting the active Month Navigator, counting **only Melvin's own share** and excluding hidden savings:
+- [x] Build `/summary` page respecting the active Month Navigator, counting **only Melvin's own share** and excluding hidden savings:
   - Monthly summary metrics: own spending vs. plan, vs. previous month, biggest categories, categories that changed most, salary logged that month, total owed to Melvin, total Melvin owes.
   - **Category Pie Chart:** Tapping any category filters the expense list to that category.
   - **Previous-month comparison chart per category** with **`Same days` / `Full month` toggle** while the current month is in progress.

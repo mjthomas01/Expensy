@@ -27,11 +27,17 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     resolvedParams.month,
   );
   const openEditPlanInitially = resolvedParams.editPlan === "1";
+  const rawCategory = Array.isArray(resolvedParams.category)
+    ? resolvedParams.category[0]
+    : resolvedParams.category;
+  const initialCategoryFilterId =
+    rawCategory && rawCategory.trim() !== "" ? rawCategory.trim() : null;
 
   return (
     <HomeWorkspace
       data={data}
       openEditPlanInitially={openEditPlanInitially}
+      initialCategoryFilterId={initialCategoryFilterId}
     />
   );
 }

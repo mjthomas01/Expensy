@@ -120,8 +120,9 @@ export function ExpenseList({
 
   return (
     <section
+      id="expenses"
       aria-label="Expenses"
-      className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
+      className="scroll-mt-[68px] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
     >
       <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
         <div>
