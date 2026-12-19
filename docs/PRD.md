@@ -208,7 +208,7 @@
 - Savings section at the **bottom**, hidden behind a **"Show savings"** toggle (collapsed by default).
 - **Never counted** in account totals, spending, plan, summary, or charts.
 - Record money already saved as an **opening amount**, touching **no account**.
-- **Deposits and withdrawals** can **optionally link to AIB or Revolut** so that account balance moves too.
+- **Deposits and withdrawals** *(Confirmed Clarification)* **must select AIB or Revolut** in the UI/validation (showing live current and projected `After:` balances, just like expenses) so the linked account balance moves accurately too.
 - **Savings goal name** and **target amount**, with **progress** tracking.
 - Entries are **editable and deletable**, with linked balance effects reversed accurately.
 

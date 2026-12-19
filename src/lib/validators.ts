@@ -98,3 +98,114 @@ export const paidForMeExpenseSchema = z.object({
 
 export type PaidForMeExpenseInput = z.infer<typeof paidForMeExpenseSchema>;
 
+const isoDateField = z
+  .string()
+  .trim()
+  .refine((value) => isValidISODate(value), "Choose a valid date.");
+
+export const salaryEntrySchema = z
+  .object({
+    amount: positiveAmountStringSchema,
+    revolutTransfer: z
+      .string()
+      .trim()
+      .refine(
+        (value) =>
+          value === "" ||
+          parseAmountToCents(value, { allowNegative: false, allowZero: true }) !==
+            null,
+        "Enter 0 or a positive amount (up to 2 decimal places).",
+      ),
+    date: isoDateField,
+    note: z.string().trim().max(240, "Note must be 240 characters or fewer."),
+  })
+  .superRefine((data, ctx) => {
+    const amountCents = parseAmountToCents(data.amount, {
+      allowNegative: false,
+      allowZero: false,
+    });
+    const moveCents =
+      data.revolutTransfer === ""
+        ? 0
+        : parseAmountToCents(data.revolutTransfer, {
+            allowNegative: false,
+            allowZero: true,
+          });
+    if (amountCents !== null && moveCents !== null && moveCents > amountCents) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["revolutTransfer"],
+        message: "Move to Revolut cannot exceed the salary amount.",
+      });
+    }
+  });
+
+export type SalaryEntryInput = z.infer<typeof salaryEntrySchema>;
+
+export const accountTransferSchema = z
+  .object({
+    fromAccountId: accountIdSchema,
+    toAccountId: accountIdSchema,
+    amount: positiveAmountStringSchema,
+    date: isoDateField,
+    note: z.string().trim().max(240, "Note must be 240 characters or fewer."),
+  })
+  .superRefine((data, ctx) => {
+    if (data.fromAccountId === data.toAccountId) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["toAccountId"],
+        message: "Choose two different accounts.",
+      });
+    }
+  });
+
+export type AccountTransferInput = z.infer<typeof accountTransferSchema>;
+
+export const savingsEntryTypeSchema = z.enum([
+  "opening",
+  "deposit",
+  "withdrawal",
+]);
+
+export const savingsEntrySchema = z
+  .object({
+    entryType: savingsEntryTypeSchema,
+    amount: positiveAmountStringSchema,
+    date: isoDateField,
+    linkedAccountId: accountIdSchema.nullable(),
+    note: z.string().trim().max(240, "Note must be 240 characters or fewer."),
+  })
+  .superRefine((data, ctx) => {
+    if (data.entryType === "opening" && data.linkedAccountId !== null) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["linkedAccountId"],
+        message: "Opening amounts must not link to an account.",
+      });
+    }
+    if (data.entryType !== "opening" && data.linkedAccountId === null) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["linkedAccountId"],
+        message:
+          data.entryType === "deposit"
+            ? "Select which account (AIB or Revolut) this deposit comes from."
+            : "Select which account (AIB or Revolut) this withdrawal goes into.",
+      });
+    }
+  });
+
+export type SavingsEntryInput = z.infer<typeof savingsEntrySchema>;
+
+export const savingsGoalSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, "Enter a savings goal name.")
+    .max(60, "Goal name must be 60 characters or fewer."),
+  targetAmount: positiveAmountStringSchema,
+});
+
+export type SavingsGoalInput = z.infer<typeof savingsGoalSchema>;
+

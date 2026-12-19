@@ -64,14 +64,14 @@ Work strictly **one phase at a time** in order. Complete every acceptance criter
 ---
 
 ## Phase 5: Salary, Transfers & Hidden Savings
-- [ ] Build **"Salary & moving money"** section:
+- [x] Build **"Salary & moving money"** section:
   - Log Thursday salary (defaults to Thursday, goes into AIB, optional simultaneous Revolut move)
   - In-app prompt banner if that Thursday's salary is not logged yet
   - Standalone account transfer form (AIB ↔ Revolut, manual only, never assumed or automatic)
   - Full edit & delete with exact balance reversal
-- [ ] Build **Hidden Savings** section at the bottom of Home behind a **"Show savings"** toggle (collapsed by default):
+- [x] Build **Hidden Savings** section at the bottom of Home behind a **"Show savings"** toggle (collapsed by default):
   - Opening balance entry (touches no account)
-  - Deposits & withdrawals with optional AIB/Revolut link
+  - Deposits & withdrawals requiring AIB/Revolut link in UI/validation (confirmed clarification)
   - Savings goal name + target amount + visual progress bar
   - Full edit & delete reversing any linked account balance changes
   - Verify savings never appears in account totals, spending, plan, summary, or charts.

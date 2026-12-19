@@ -21,14 +21,31 @@ import {
   FirstLogPlanPrompt,
   type FirstLogPlanPromptData,
 } from "@/components/plan/FirstLogPlanPrompt";
-import { getMonthDateRange } from "@/lib/dates";
+import { SalaryAndTransfersSection } from "@/components/salary/SalaryAndTransfersSection";
+import { SalaryModal } from "@/components/salary/SalaryModal";
+import { ThursdayPromptBanner } from "@/components/salary/ThursdayPromptBanner";
+import { TransferModal } from "@/components/salary/TransferModal";
+import { HiddenSavingsSection } from "@/components/savings/HiddenSavingsSection";
+import { SavingsEntryModal } from "@/components/savings/SavingsEntryModal";
+import { SavingsGoalModal } from "@/components/savings/SavingsGoalModal";
+import {
+  getMonthDateRange,
+  getMostRecentThursdayOnOrBefore,
+} from "@/lib/dates";
 import { formatCents } from "@/lib/money";
 import {
   calculateCategoryPlanRows,
   calculateOverallPlanSummary,
 } from "@/lib/plan";
 import type { HomePageData, PetrolSplitView } from "@/lib/queries/home";
-import type { AccountId, Expense } from "@/types/database";
+import type {
+  AccountId,
+  AccountTransfer,
+  Expense,
+  SalaryEntry,
+  SavingsEntry,
+  SavingsEntryType,
+} from "@/types/database";
 
 interface HomeWorkspaceProps {
   data: HomePageData;
@@ -66,6 +83,24 @@ export function HomeWorkspace({
   // Paid-for-me feedback banner
   const [paidForMeNotice, setPaidForMeNotice] =
     useState<PaidForMeResultSummary | null>(null);
+
+  // Salary & transfer modal state
+  const [isSalaryModalOpen, setIsSalaryModalOpen] = useState(false);
+  const [editingSalary, setEditingSalary] = useState<SalaryEntry | null>(null);
+  const [salaryDefaultDateOverride, setSalaryDefaultDateOverride] = useState<
+    string | null
+  >(null);
+  const [isTransferModalOpen, setIsTransferModalOpen] = useState(false);
+  const [editingTransfer, setEditingTransfer] =
+    useState<AccountTransfer | null>(null);
+
+  // Hidden savings modal state
+  const [isSavingsGoalModalOpen, setIsSavingsGoalModalOpen] = useState(false);
+  const [isSavingsEntryModalOpen, setIsSavingsEntryModalOpen] = useState(false);
+  const [savingsInitialType, setSavingsInitialType] =
+    useState<SavingsEntryType>("deposit");
+  const [editingSavingsEntry, setEditingSavingsEntry] =
+    useState<SavingsEntry | null>(null);
 
   useEffect(() => {
     if (openEditPlanInitially) {
@@ -122,6 +157,19 @@ export function HomeWorkspace({
     ? data.todayDublin
     : getMonthDateRange(data.selectedMonthKey).end;
 
+  const defaultSalaryDate =
+    salaryDefaultDateOverride ??
+    (data.isCurrentMonth
+      ? data.dueThursdayDate
+      : getMostRecentThursdayOnOrBefore(
+          getMonthDateRange(data.selectedMonthKey).end,
+        ));
+
+  const showThursdayPrompt =
+    data.isCurrentMonth &&
+    !data.schemaNotPushed &&
+    !data.hasLoggedDueThursdaySalary;
+
   const activeBalanceAccount = balanceAccountId
     ? data.accounts.find((item) => item.account.id === balanceAccountId) ?? {
         account: {
@@ -142,7 +190,11 @@ export function HomeWorkspace({
     balanceAccountId !== null ||
     isEditPlanOpen ||
     isAddCategoryOpen ||
-    firstLogPrompt !== null;
+    firstLogPrompt !== null ||
+    isSalaryModalOpen ||
+    isTransferModalOpen ||
+    isSavingsGoalModalOpen ||
+    isSavingsEntryModalOpen;
 
   return (
     <div className="min-h-dvh bg-[var(--bg-canvas)]">
@@ -227,6 +279,17 @@ export function HomeWorkspace({
           onEditAccount={(accountId) => setBalanceAccountId(accountId)}
         />
 
+        {showThursdayPrompt ? (
+          <ThursdayPromptBanner
+            dueThursdayDate={data.dueThursdayDate}
+            onLogSalary={() => {
+              setEditingSalary(null);
+              setSalaryDefaultDateOverride(data.dueThursdayDate);
+              setIsSalaryModalOpen(true);
+            }}
+          />
+        ) : null}
+
         <AgainstYourPlan
           rows={planRows}
           summary={planSummary}
@@ -261,6 +324,48 @@ export function HomeWorkspace({
             setIsPetrolSplitOpen(true);
           }}
           onDeleted={refreshData}
+        />
+
+        <SalaryAndTransfersSection
+          selectedMonthKey={data.selectedMonthKey}
+          salaryEntries={data.salaryEntries}
+          transfers={data.transfers}
+          currencyCode={data.currencyCode}
+          onAddSalary={() => {
+            setEditingSalary(null);
+            setSalaryDefaultDateOverride(null);
+            setIsSalaryModalOpen(true);
+          }}
+          onEditSalary={(entry) => {
+            setSalaryDefaultDateOverride(null);
+            setEditingSalary(entry);
+            setIsSalaryModalOpen(true);
+          }}
+          onAddTransfer={() => {
+            setEditingTransfer(null);
+            setIsTransferModalOpen(true);
+          }}
+          onEditTransfer={(transfer) => {
+            setEditingTransfer(transfer);
+            setIsTransferModalOpen(true);
+          }}
+        />
+
+        <HiddenSavingsSection
+          goal={data.savings.goal}
+          entries={data.savings.entries}
+          currencyCode={data.currencyCode}
+          onEditGoal={() => setIsSavingsGoalModalOpen(true)}
+          onAddEntry={(entryType) => {
+            setEditingSavingsEntry(null);
+            setSavingsInitialType(entryType);
+            setIsSavingsEntryModalOpen(true);
+          }}
+          onEditEntry={(entry) => {
+            setEditingSavingsEntry(entry);
+            setSavingsInitialType(entry.entry_type);
+            setIsSavingsEntryModalOpen(true);
+          }}
         />
       </main>
 
@@ -342,6 +447,55 @@ export function HomeWorkspace({
           setFirstLogPrompt(null);
           refreshData();
         }}
+      />
+
+      <SalaryModal
+        isOpen={isSalaryModalOpen}
+        editingEntry={editingSalary}
+        defaultDate={defaultSalaryDate}
+        accounts={data.accounts}
+        currencyCode={data.currencyCode}
+        onClose={() => {
+          setIsSalaryModalOpen(false);
+          setEditingSalary(null);
+          setSalaryDefaultDateOverride(null);
+        }}
+        onSaved={refreshData}
+      />
+
+      <TransferModal
+        isOpen={isTransferModalOpen}
+        editingTransfer={editingTransfer}
+        defaultDate={defaultExpenseDate}
+        accounts={data.accounts}
+        currencyCode={data.currencyCode}
+        onClose={() => {
+          setIsTransferModalOpen(false);
+          setEditingTransfer(null);
+        }}
+        onSaved={refreshData}
+      />
+
+      <SavingsGoalModal
+        isOpen={isSavingsGoalModalOpen}
+        goal={data.savings.goal}
+        currencyCode={data.currencyCode}
+        onClose={() => setIsSavingsGoalModalOpen(false)}
+        onSaved={refreshData}
+      />
+
+      <SavingsEntryModal
+        isOpen={isSavingsEntryModalOpen}
+        initialType={savingsInitialType}
+        editingEntry={editingSavingsEntry}
+        defaultDate={data.todayDublin}
+        accounts={data.accounts}
+        currencyCode={data.currencyCode}
+        onClose={() => {
+          setIsSavingsEntryModalOpen(false);
+          setEditingSavingsEntry(null);
+        }}
+        onSaved={refreshData}
       />
     </div>
   );

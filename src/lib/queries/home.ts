@@ -3,12 +3,14 @@ import {
   getDublinToday,
   getMonthDateRange,
   getMonthKey,
+  getMostRecentThursdayOnOrBefore,
   parseISODate,
 } from "@/lib/dates";
 import { sumCents } from "@/lib/money";
 import { fetchDerivedAccounts } from "@/lib/queries/accounts";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type {
+  AccountTransfer,
   Category,
   CurrencyCode,
   DebtItem,
@@ -18,6 +20,9 @@ import type {
   Expense,
   Person,
   PetrolSplit,
+  SalaryEntry,
+  SavingsEntry,
+  SavingsGoal,
 } from "@/types/database";
 
 export interface SplitShareSummary {
@@ -60,6 +65,11 @@ export interface PetrolExpenseOption {
   availableToSplitCents: number;
 }
 
+export interface IsolatedSavingsData {
+  goal: SavingsGoal | null;
+  entries: SavingsEntry[];
+}
+
 export interface HomePageData {
   userEmail: string;
   currencyCode: CurrencyCode;
@@ -77,6 +87,11 @@ export interface HomePageData {
   expenses: Expense[];
   expenseDetails: Record<string, ExpenseDetailMeta>;
   petrolExpenseOptions: PetrolExpenseOption[];
+  dueThursdayDate: string;
+  hasLoggedDueThursdaySalary: boolean;
+  salaryEntries: SalaryEntry[];
+  transfers: AccountTransfer[];
+  savings: IsolatedSavingsData;
   schemaNotPushed: boolean;
   loadError: string | null;
 }
@@ -118,6 +133,7 @@ export async function loadHomePageData(
   const daysInMonth = getDaysInMonth(selectedMonthKey);
   const elapsedDays = isCurrentMonth ? parseISODate(todayDublin).day : daysInMonth;
   const { start, end } = getMonthDateRange(selectedMonthKey);
+  const dueThursdayDate = getMostRecentThursdayOnOrBefore(todayDublin);
 
   const supabase = await createSupabaseServerClient();
 
@@ -130,6 +146,11 @@ export async function loadHomePageData(
     categoriesResult,
     peopleResult,
     expensesResult,
+    salaryEntriesResult,
+    dueThursdaySalaryResult,
+    transfersResult,
+    savingsGoalResult,
+    savingsEntriesResult,
   ] = await Promise.all([
     supabase
       .from("user_settings")
@@ -158,6 +179,47 @@ export async function loadHomePageData(
       .eq("user_id", userId)
       .gte("date", start)
       .lte("date", end)
+      .order("date", { ascending: false })
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("salary_entries")
+      .select(
+        "id, user_id, date, amount_cents, revolut_transfer_cents, note, created_at, updated_at",
+      )
+      .eq("user_id", userId)
+      .gte("date", start)
+      .lte("date", end)
+      .order("date", { ascending: false })
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("salary_entries")
+      .select("id")
+      .eq("user_id", userId)
+      .eq("date", dueThursdayDate)
+      .limit(1),
+    supabase
+      .from("account_transfers")
+      .select(
+        "id, user_id, from_account_id, to_account_id, amount_cents, date, note, created_at, updated_at",
+      )
+      .eq("user_id", userId)
+      .gte("date", start)
+      .lte("date", end)
+      .order("date", { ascending: false })
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("savings_goals")
+      .select("id, user_id, name, target_amount_cents, updated_at")
+      .eq("user_id", userId)
+      .order("updated_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+    supabase
+      .from("savings_entries")
+      .select(
+        "id, user_id, entry_type, amount_cents, linked_account_id, date, note, created_at, updated_at",
+      )
+      .eq("user_id", userId)
       .order("date", { ascending: false })
       .order("created_at", { ascending: false }),
   ]);
@@ -432,6 +494,39 @@ export async function loadHomePageData(
     };
   }
 
+  const salaryEntries: SalaryEntry[] = (
+    (salaryEntriesResult.data ?? []) as SalaryEntry[]
+  ).map((entry) => ({
+    ...entry,
+    amount_cents: Number(entry.amount_cents),
+    revolut_transfer_cents: Number(entry.revolut_transfer_cents),
+  }));
+
+  const hasLoggedDueThursdaySalary =
+    (dueThursdaySalaryResult.data ?? []).length > 0;
+
+  const transfers: AccountTransfer[] = (
+    (transfersResult.data ?? []) as AccountTransfer[]
+  ).map((transfer) => ({
+    ...transfer,
+    amount_cents: Number(transfer.amount_cents),
+  }));
+
+  const rawSavingsGoal = savingsGoalResult.data as SavingsGoal | null;
+  const savingsGoal: SavingsGoal | null = rawSavingsGoal
+    ? {
+        ...rawSavingsGoal,
+        target_amount_cents: Number(rawSavingsGoal.target_amount_cents),
+      }
+    : null;
+
+  const savingsEntries: SavingsEntry[] = (
+    (savingsEntriesResult.data ?? []) as SavingsEntry[]
+  ).map((entry) => ({
+    ...entry,
+    amount_cents: Number(entry.amount_cents),
+  }));
+
   const schemaNotPushed =
     Boolean(bootstrapError) ||
     Boolean(derivedAccounts.accountsError) ||
@@ -447,6 +542,11 @@ export async function loadHomePageData(
     paidForMeOffsetsResult.error?.message ??
     repaymentsResult.error?.message ??
     incomingOffsetsResult.error?.message ??
+    salaryEntriesResult.error?.message ??
+    dueThursdaySalaryResult.error?.message ??
+    transfersResult.error?.message ??
+    savingsGoalResult.error?.message ??
+    savingsEntriesResult.error?.message ??
     null;
 
   return {
@@ -466,6 +566,14 @@ export async function loadHomePageData(
     expenses,
     expenseDetails,
     petrolExpenseOptions,
+    dueThursdayDate,
+    hasLoggedDueThursdaySalary,
+    salaryEntries,
+    transfers,
+    savings: {
+      goal: savingsGoal,
+      entries: savingsEntries,
+    },
     schemaNotPushed,
     loadError,
   };

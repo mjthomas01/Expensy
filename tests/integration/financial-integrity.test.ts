@@ -991,6 +991,33 @@ describe("Expensy financial integrity RPC suite (real PostgreSQL via PGlite)", (
     );
     expect(await getDerivedBalance(db, "revolut")).toBe(30000);
 
+    // Edit deposit: switch linked account AIB -> Revolut and change amount €200 -> €120
+    await callRpc<UpsertSavingsEntryResult>(
+      db,
+      `SELECT public.rpc_upsert_savings_entry('deposit', 12000, '2026-12-05', $1, 'revolut', 'Rainy day moved') AS result`,
+      [dep.entry_id],
+    );
+    expect(await getDerivedBalance(db, "aib")).toBe(100000);
+    expect(await getDerivedBalance(db, "revolut")).toBe(18000);
+
+    // Edit deposit -> withdrawal to AIB (€40)
+    await callRpc<UpsertSavingsEntryResult>(
+      db,
+      `SELECT public.rpc_upsert_savings_entry('withdrawal', 4000, '2026-12-05', $1, 'aib', 'Flipped') AS result`,
+      [dep.entry_id],
+    );
+    expect(await getDerivedBalance(db, "aib")).toBe(104000);
+    expect(await getDerivedBalance(db, "revolut")).toBe(30000);
+
+    // Edit back to unlinked (RPC-level check stays supported) -> reverses AIB effect
+    await callRpc<UpsertSavingsEntryResult>(
+      db,
+      `SELECT public.rpc_upsert_savings_entry('deposit', 4000, '2026-12-05', $1, NULL, 'Unlinked') AS result`,
+      [dep.entry_id],
+    );
+    expect(await getDerivedBalance(db, "aib")).toBe(100000);
+    expect(await getDerivedBalance(db, "revolut")).toBe(30000);
+
     // Savings never appears in spending
     const totalSpend = await db.query<{ s: string }>(
       `SELECT COALESCE(SUM(user_share_cents), 0)::BIGINT::TEXT AS s FROM public.expenses`,
