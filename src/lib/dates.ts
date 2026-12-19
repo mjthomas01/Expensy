@@ -260,3 +260,53 @@ export function getLastSixMonthKeys(anchorMonthKey: string): string[] {
   }
   return keys;
 }
+
+const MONTH_NAMES = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+] as const;
+
+const SHORT_MONTH_NAMES = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+] as const;
+
+/**
+ * Formats a YYYY-MM month key as "December 2026" without timezone drift.
+ */
+export function formatMonthLabel(monthKey: string): string {
+  const { year, month } = parseMonthKey(monthKey);
+  return `${MONTH_NAMES[month - 1]} ${year}`;
+}
+
+/**
+ * Formats an ISO date YYYY-MM-DD as "19 Dec" (or "19 Dec 2026" when includeYear is true).
+ */
+export function formatDisplayDate(
+  dateStr: string,
+  options: { includeYear?: boolean } = {},
+): string {
+  const { year, month, day } = parseISODate(dateStr);
+  const base = `${day} ${SHORT_MONTH_NAMES[month - 1]}`;
+  return options.includeYear ? `${base} ${year}` : base;
+}

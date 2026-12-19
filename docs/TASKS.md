@@ -37,13 +37,13 @@ Work strictly **one phase at a time** in order. Complete every acceptance criter
 ---
 
 ## Phase 3: Accounts, Monthly Plan & Core Expense Logging UI
-- [ ] Build App Shell: Sticky Month Navigator (past/current months), 4-tab iOS bottom navigation, and floating **`+ Add expense`** button (bottom-right, auto-focuses amount input, **hides while form is on screen**, becomes **`Edit expense`** during edit).
-- [ ] Build **"Your accounts"** card (AIB & Revolut columns, manual entry/correction including negative balances, combined total shown **only once both balances are set**).
-- [ ] Build **"A typical month"** / **"Edit plan"** sheet (live total recalculation) + **"Add category"** modal (name + monthly planned amount together, propagated everywhere).
-- [ ] Build **"Against your plan"** view (per-category spent, remaining, % of plan, over-plan warning; overall total spent, total remaining, daily average, spending pace).
-- [ ] Build **Expense Form** (`ExpenseFormSheet`) for standard expenses: amount (auto-focused), category, date, "Paid from" AIB/Revolut tiles showing current & post-expense balance, optional note, edit & delete.
-- [ ] Build **First-log plan prompt** for `AIB loan` and `Car insurance` (shows new plan total if adopted vs. "Keep it at €0"; either choice stops prompt permanently for that category).
-- [ ] Build **Expense List** with category filter pills and edit/delete actions.
+- [x] Build App Shell: Sticky Month Navigator (past/current months), 4-tab iOS bottom navigation, and floating **`+ Add expense`** button (bottom-right, auto-focuses amount input, **hides while form is on screen**, becomes **`Edit expense`** during edit).
+- [x] Build **"Your accounts"** card (AIB & Revolut columns, manual entry/correction including negative balances, combined total shown **only once both balances are set**).
+- [x] Build **"A typical month"** / **"Edit plan"** sheet (live total recalculation) + **"Add category"** modal (name + monthly planned amount together, propagated everywhere).
+- [x] Build **"Against your plan"** view (per-category spent, remaining, % of plan, over-plan warning; overall total spent, total remaining, daily average, spending pace).
+- [x] Build **Expense Form** (`ExpenseFormSheet`) for standard expenses: amount (auto-focused), category, date, "Paid from" AIB/Revolut tiles showing current & post-expense balance, optional note, edit & delete.
+- [x] Build **First-log plan prompt** for `AIB loan` and `Car insurance` (shows new plan total if adopted vs. "Keep it at €0"; either choice stops prompt permanently for that category).
+- [x] Build **Expense List** with category filter pills and edit/delete actions.
 - **Acceptance Criteria:** Melvin can set balances, edit plan, add a custom category, log/edit/delete expenses in a few taps, see live balance previews and plan pace, and trigger/dismiss the one-time AIB loan & Car insurance plan prompts.
 
 ---

@@ -274,3 +274,34 @@ export function calculateCustomSplitUserShare(
 
   return totalCents - friendsTotal;
 }
+
+/**
+ * Converts integer/bigint cents to a clean decimal input string using exact
+ * BigInt arithmetic (no floating-point math).
+ * Example: 50000 -> "500", 3550 -> "35.50", -1250 -> "-12.50".
+ */
+export function centsToInputString(
+  cents: number | bigint,
+  options: { trimWholeZeros?: boolean } = {},
+): string {
+  const { trimWholeZeros = true } = options;
+  let bigintCents: bigint;
+  if (typeof cents === "bigint") {
+    bigintCents = cents;
+  } else {
+    assertSafeIntegerCents(cents, "cents");
+    bigintCents = BigInt(cents);
+  }
+
+  const isNegative = bigintCents < 0n;
+  const absCents = isNegative ? -bigintCents : bigintCents;
+  const whole = absCents / 100n;
+  const fraction = absCents % 100n;
+  const prefix = isNegative ? "-" : "";
+
+  if (trimWholeZeros && fraction === 0n) {
+    return `${prefix}${whole.toString()}`;
+  }
+
+  return `${prefix}${whole.toString()}.${fraction.toString().padStart(2, "0")}`;
+}
