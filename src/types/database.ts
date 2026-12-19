@@ -201,3 +201,122 @@ export interface DerivedAccountBalance {
   account: Account;
   balance_cents: number;
 }
+
+export type RpcErrorCode =
+  | "AUTHENTICATION_REQUIRED"
+  | "REPAID_SHARE_LOCKED"
+  | "OFFSET_DEBT_LOCKED"
+  | "PETROL_SPLITS_EXCEED_TOTAL"
+  | "PETROL_EXPENSE_HAS_SPLITS"
+  | "REPAYMENT_EXCEEDS_REMAINING"
+  | "VALIDATION_ERROR"
+  | "NOT_FOUND";
+
+export interface SplitShareInput {
+  person_id: string;
+  amount_cents: number;
+}
+
+export interface SetAccountBalanceResult {
+  account_id: AccountId;
+  is_initialized: boolean;
+  manual_offset_cents: number;
+  ledger_sum_cents: number;
+  balance_cents: number;
+}
+
+export interface UpsertExpenseResult {
+  expense_id: string;
+  entry_type: ExpenseEntryType;
+  total_amount_cents: number;
+  user_share_cents: number;
+  cleared_cents: number;
+  overflow_cents: number;
+  trigger_first_log_plan_prompt: boolean;
+  new_plan_total_if_adopted_cents: number | null;
+}
+
+export interface DeleteExpenseResult {
+  deleted_expense_id: string;
+  reversed_repayments_count: number;
+  reversed_repayments_cents: number;
+  restored_offsets_cents: number;
+}
+
+export interface UpsertPetrolSplitResult {
+  petrol_split_id: string;
+  petrol_expense_id: string;
+  split_total_cents: number;
+  petrol_expense_user_share_cents: number;
+}
+
+export interface DeletePetrolSplitResult {
+  deleted_petrol_split_id: string;
+  petrol_expense_id: string;
+  reversed_repayments_cents: number;
+  petrol_expense_user_share_cents: number;
+}
+
+export interface RecordDebtRepaymentResult {
+  repayment_id: string;
+  debt_item_id: string;
+  account_id: AccountId;
+  amount_cents: number;
+  remaining_cents: number;
+}
+
+export interface MarkAllPaidResult {
+  repayment_batch_id: string | null;
+  items_settled: number;
+  total_settled_cents: number;
+}
+
+export interface UndoDebtRepaymentResult {
+  undone_repayment_id: string;
+  debt_item_id: string;
+  account_id: AccountId;
+  amount_cents: number;
+}
+
+export interface UpsertManualDebtResult {
+  debt_item_id: string;
+  direction: DebtDirection;
+  original_amount_cents: number;
+}
+
+export interface DeleteManualDebtResult {
+  deleted_debt_item_id: string;
+  reversed_repayments_cents: number;
+}
+
+export interface UpsertSalaryResult {
+  salary_id: string;
+  amount_cents: number;
+  revolut_transfer_cents: number;
+}
+
+export interface DeleteSalaryResult {
+  deleted_salary_id: string;
+}
+
+export interface UpsertTransferResult {
+  transfer_id: string;
+  from_account_id: AccountId;
+  to_account_id: AccountId;
+  amount_cents: number;
+}
+
+export interface DeleteTransferResult {
+  deleted_transfer_id: string;
+}
+
+export interface UpsertSavingsEntryResult {
+  entry_id: string;
+  entry_type: SavingsEntryType;
+  amount_cents: number;
+  linked_account_id: AccountId | null;
+}
+
+export interface DeleteSavingsEntryResult {
+  deleted_entry_id: string;
+}

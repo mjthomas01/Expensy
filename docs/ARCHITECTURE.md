@@ -10,7 +10,7 @@
 | **AI Chat Assistant** | **Google Gemini API (`@google/genai`)** | `gemini-2.5-flash` (Free Tier) | Structured function calling parses natural-language expenses into validated server RPC calls. |
 | **Push Notifications** | **Web Push (`web-push` + VAPID)** | Standard W3C Push API | Native iOS lock-screen push notifications when PWA is added to Home Screen (iOS 16.4+) at €0. |
 | **Hosting & Scheduler** | **Vercel (Hobby Free Tier)** + optional **GitHub Actions Cron** | Free Tier | Free HTTPS hosting required for iOS Service Workers & Web Push; daily cron triggers Thursday/Monday reminders. |
-| **Validation & Testing** | **Zod** + **Vitest** | Latest | Strict input validation + automated unit/integration tests for every financial invariant. |
+| **Validation & Testing** | **Zod** + **Vitest** + **`@electric-sql/pglite`** | Latest | Strict input validation + automated unit and in-process PostgreSQL integration tests for every financial invariant and RPC. |
 
 ---
 

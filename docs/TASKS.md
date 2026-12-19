@@ -16,7 +16,7 @@ Work strictly **one phase at a time** in order. Complete every acceptance criter
 ---
 
 ## Phase 2: Atomic Financial RPCs & Integrity Test Suite
-- [ ] Write `supabase/migrations/0002_financial_rpcs.sql` implementing all transactional RPCs:
+- [x] Write `supabase/migrations/0002_financial_rpcs.sql` implementing all transactional RPCs:
   - `rpc_set_account_balance` (supports negative/overdrawn balances)
   - `rpc_upsert_expense` & `rpc_delete_expense` (standard, split, and `paid_for_me` FIFO clearance + `you_owe` overflow)
   - `rpc_upsert_petrol_split` & `rpc_delete_petrol_split` (linked to chosen petrol expense, zero account ledger impact)
@@ -24,8 +24,8 @@ Work strictly **one phase at a time** in order. Complete every acceptance criter
   - `rpc_upsert_manual_debt`, `rpc_delete_manual_debt`
   - `rpc_upsert_salary`, `rpc_delete_salary`, `rpc_upsert_transfer`, `rpc_delete_transfer`
   - `rpc_upsert_savings_entry`, `rpc_delete_savings_entry`
-- [ ] Enforce `REPAID_SHARE_LOCKED` on edit and full repayment/debt reversal on delete across regular splits, petrol splits, manual debts, and `paid_for_me` overflows.
-- [ ] Write automated integrity tests (`tests/integration/financial-integrity.test.ts`) verifying:
+- [x] Enforce `REPAID_SHARE_LOCKED` on edit and full repayment/debt reversal on delete across regular splits, petrol splits, manual debts, and `paid_for_me` overflows.
+- [x] Write automated integrity tests (`tests/integration/financial-integrity.test.ts`) verifying:
   - Split expense (user share vs. full account deduction)
   - Petrol buy (€35) + later cross-month petrol split (John €2, Ayush €4 -> €29 share, no double account charge, edit/delete reversal)
   - Someone paid for me (Ayush owes €10, pays €15 groceries -> Groceries +€15, €10 cleared FIFO, €5 in You owe; lock when repaid; full restoration on delete)
