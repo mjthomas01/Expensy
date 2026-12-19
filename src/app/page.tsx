@@ -27,17 +27,27 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     resolvedParams.month,
   );
   const openEditPlanInitially = resolvedParams.editPlan === "1";
-  const rawCategory = Array.isArray(resolvedParams.category)
-    ? resolvedParams.category[0]
-    : resolvedParams.category;
-  const initialCategoryFilterId =
-    rawCategory && rawCategory.trim() !== "" ? rawCategory.trim() : null;
+  const openSalaryPromptInitially = resolvedParams.salaryPrompt === "1";
+  const pickSingle = (value: string | string[] | undefined): string | null => {
+    const raw = Array.isArray(value) ? value[0] : value;
+    return raw && raw.trim() !== "" ? raw.trim() : null;
+  };
+  const initialCategoryFilterId = pickSingle(resolvedParams.category);
+  const initialEditExpenseId = pickSingle(resolvedParams.editExpense);
+  const initialEditPetrolSplitId = pickSingle(resolvedParams.editPetrolSplit);
+  const initialEditSalaryId = pickSingle(resolvedParams.editSalary);
+  const initialEditTransferId = pickSingle(resolvedParams.editTransfer);
 
   return (
     <HomeWorkspace
       data={data}
       openEditPlanInitially={openEditPlanInitially}
+      openSalaryPromptInitially={openSalaryPromptInitially}
       initialCategoryFilterId={initialCategoryFilterId}
+      initialEditExpenseId={initialEditExpenseId}
+      initialEditPetrolSplitId={initialEditPetrolSplitId}
+      initialEditSalaryId={initialEditSalaryId}
+      initialEditTransferId={initialEditTransferId}
     />
   );
 }

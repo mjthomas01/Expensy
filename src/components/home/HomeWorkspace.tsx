@@ -50,13 +50,23 @@ import type {
 interface HomeWorkspaceProps {
   data: HomePageData;
   openEditPlanInitially?: boolean;
+  openSalaryPromptInitially?: boolean;
   initialCategoryFilterId?: string | null;
+  initialEditExpenseId?: string | null;
+  initialEditPetrolSplitId?: string | null;
+  initialEditSalaryId?: string | null;
+  initialEditTransferId?: string | null;
 }
 
 export function HomeWorkspace({
   data,
   openEditPlanInitially = false,
+  openSalaryPromptInitially = false,
   initialCategoryFilterId = null,
+  initialEditExpenseId = null,
+  initialEditPetrolSplitId = null,
+  initialEditSalaryId = null,
+  initialEditTransferId = null,
 }: HomeWorkspaceProps) {
   const router = useRouter();
   const [isNavigating, startTransition] = useTransition();
@@ -118,6 +128,72 @@ export function HomeWorkspace({
       setIsEditPlanOpen(true);
     }
   }, [openEditPlanInitially]);
+
+  useEffect(() => {
+    if (openSalaryPromptInitially && !data.hasLoggedDueThursdaySalary) {
+      setEditingSalary(null);
+      setSalaryDefaultDateOverride(data.dueThursdayDate);
+      setIsSalaryModalOpen(true);
+    }
+  }, [
+    openSalaryPromptInitially,
+    data.hasLoggedDueThursdaySalary,
+    data.dueThursdayDate,
+  ]);
+
+  useEffect(() => {
+    if (initialEditExpenseId) {
+      const target = data.expenses.find((exp) => exp.id === initialEditExpenseId);
+      if (target) {
+        setEditingExpense(target);
+        setIsExpenseFormOpen(true);
+      }
+      return;
+    }
+    if (initialEditPetrolSplitId) {
+      for (const detail of Object.values(data.expenseDetails)) {
+        const split = detail.petrolSplits.find(
+          (ps) => ps.id === initialEditPetrolSplitId,
+        );
+        if (split) {
+          setEditingPetrolSplit(split);
+          setPetrolInitialExpenseId(split.petrolExpenseId);
+          setIsPetrolSplitOpen(true);
+          return;
+        }
+      }
+      return;
+    }
+    if (initialEditSalaryId) {
+      const target = data.salaryEntries.find(
+        (sal) => sal.id === initialEditSalaryId,
+      );
+      if (target) {
+        setEditingSalary(target);
+        setSalaryDefaultDateOverride(null);
+        setIsSalaryModalOpen(true);
+      }
+      return;
+    }
+    if (initialEditTransferId) {
+      const target = data.transfers.find(
+        (tr) => tr.id === initialEditTransferId,
+      );
+      if (target) {
+        setEditingTransfer(target);
+        setIsTransferModalOpen(true);
+      }
+    }
+  }, [
+    initialEditExpenseId,
+    initialEditPetrolSplitId,
+    initialEditSalaryId,
+    initialEditTransferId,
+    data.expenses,
+    data.expenseDetails,
+    data.salaryEntries,
+    data.transfers,
+  ]);
 
   useEffect(() => {
     setSelectedCategoryFilterId(resolvedInitialCategoryId);

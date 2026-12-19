@@ -90,12 +90,12 @@ Work strictly **one phase at a time** in order. Complete every acceptance criter
 ---
 
 ## Phase 7: In-App AI Chat Assistant & iOS Web Push Reminders
-- [ ] Build `/api/chat` Route Handler (Gemini 2.5 Flash + structured tool calling executing the exact same Supabase RPCs) and `/chat` UI with natural-language logging (e.g., `"€60 petrol from AIB, split with..."`), inline receipt cards (Edit/Undo), and strict refusal to send monthly summaries in chat.
-- [ ] Build Service Worker (`public/sw.js`), `/api/push/subscribe`, and Settings UI for iOS Home Screen installation guidance + Web Push permission toggle.
-- [ ] Build `/api/cron/reminders` (`vercel.json` daily cron, `Europe/Dublin` timezone):
+- [x] Build `/api/chat` Route Handler (Gemini 2.5 Flash + structured tool calling executing the exact same Supabase RPCs) and `/chat` UI with natural-language logging (e.g., `"€60 petrol from AIB, split with..."`), inline receipt cards (Edit/Undo), and strict refusal to send monthly summaries in chat.
+- [x] Build Service Worker (`public/sw.js`), `/api/push/subscribe`, and Settings UI for iOS Home Screen installation guidance + Web Push permission toggle.
+- [x] Build `/api/cron/reminders` (`vercel.json` daily cron, `Europe/Dublin` timezone):
   - **Thursday morning:** Sends salary reminder ONLY if that Thursday's salary is unlogged; never prompts AIB→Revolut move as required.
   - **Monday morning:** Sends reminder ONLY if at least one *Owed to you* item is >14 days old, listing person, unpaid amount, and days overdue; never contacts friends.
-- [ ] Add currency selector (`€` default, `£`, `$`) and Light/Dark/System toggle in `/settings`.
+- [x] Add currency selector (`€` default, `£`, `$`) and Light/Dark/System toggle in `/settings`.
 - **Acceptance Criteria:** Chat logs real expenses into the same DB with accurate balance/debt updates; Thursday & Monday cron endpoints pass dry-run tests for both send and skip conditions; production build passes with zero warnings/errors.
 
 ---

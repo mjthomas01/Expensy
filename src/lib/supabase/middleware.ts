@@ -7,8 +7,17 @@ import {
 } from "./env";
 
 const PUBLIC_PATHS = new Set(["/login", "/auth/callback"]);
+const CRON_API_PATHS = new Set(["/api/cron/reminders"]);
 
 export async function updateSession(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+
+  // Cron routes authenticate strictly via Authorization: Bearer ${CRON_SECRET}
+  // inside the Route Handler itself (no browser session cookie).
+  if (CRON_API_PATHS.has(pathname)) {
+    return NextResponse.next({ request });
+  }
+
   let response = NextResponse.next({
     request,
   });
@@ -42,11 +51,14 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const pathname = request.nextUrl.pathname;
   const isPublicPath = PUBLIC_PATHS.has(pathname);
+  const isApiPath = pathname.startsWith("/api/");
 
   if (user && !isAllowedUserEmail(user.email)) {
     await supabase.auth.signOut();
+    if (isApiPath) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
+    }
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/login";
     redirectUrl.searchParams.set("error", "unauthorized");
@@ -54,6 +66,9 @@ export async function updateSession(request: NextRequest) {
   }
 
   if (!user && !isPublicPath) {
+    if (isApiPath) {
+      return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+    }
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/login";
     return NextResponse.redirect(redirectUrl);

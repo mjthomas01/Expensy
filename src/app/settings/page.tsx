@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowLeft, ChevronRight, LogOut, SlidersHorizontal } from "lucide-react";
-import { signOut } from "@/app/login/actions";
+import { ArrowLeft } from "lucide-react";
 import { BottomNav } from "@/components/layout/BottomNav";
+import { SettingsClient } from "@/components/settings/SettingsClient";
+import { getPublicVapidKey, isPushConfigured } from "@/lib/push";
 import { isAllowedUserEmail } from "@/lib/supabase/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import type { CurrencyCode, ThemePreference } from "@/types/database";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +19,24 @@ export default async function SettingsPage() {
   if (!user || !isAllowedUserEmail(user.email)) {
     redirect("/login");
   }
+
+  const [settingsResult, subscriptionsResult] = await Promise.all([
+    supabase
+      .from("user_settings")
+      .select("currency_code, theme_preference")
+      .eq("user_id", user.id)
+      .maybeSingle(),
+    supabase
+      .from("push_subscriptions")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", user.id),
+  ]);
+
+  const currencyCode =
+    (settingsResult.data?.currency_code as CurrencyCode | undefined) ?? "EUR";
+  const themePreference =
+    (settingsResult.data?.theme_preference as ThemePreference | undefined) ??
+    "system";
 
   return (
     <div className="min-h-dvh bg-[var(--bg-canvas)]">
@@ -35,61 +55,14 @@ export default async function SettingsPage() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-[480px] flex-col gap-4 px-4 pb-[calc(96px+env(safe-area-inset-bottom))] pt-4">
-        <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
-          <p className="text-[13px] font-medium text-[var(--text-secondary)]">
-            Signed in as
-          </p>
-          <p className="mt-1 truncate text-[16px] font-semibold text-[var(--text-primary)]">
-            {user.email}
-          </p>
-        </section>
-
-        <section className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-          <Link
-            href="/?editPlan=1"
-            className="flex min-h-[56px] items-center justify-between px-4 py-3 transition hover:bg-[var(--bg-surface-subtle)]"
-          >
-            <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--bg-surface-subtle)] text-[var(--accent-primary)]">
-                <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="text-[15px] font-semibold text-[var(--text-primary)]">
-                  Edit monthly plan
-                </p>
-                <p className="text-[13px] text-[var(--text-secondary)]">
-                  Update category targets or add a category
-                </p>
-              </div>
-            </div>
-            <ChevronRight
-              className="h-5 w-5 text-[var(--text-muted)]"
-              aria-hidden="true"
-            />
-          </Link>
-        </section>
-
-        <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
-          <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">
-            Upcoming preferences
-          </h2>
-          <p className="mt-1 text-[13px] leading-relaxed text-[var(--text-secondary)]">
-            Currency symbol (€ / £ / $), Light / Dark / System appearance
-            toggle, and iOS Web Push reminder setup will be enabled in Phase 7.
-          </p>
-        </section>
-
-        <form action={signOut}>
-          <button
-            type="submit"
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 text-[15px] font-semibold text-[var(--semantic-danger)] transition hover:bg-[var(--semantic-danger-bg)] active:scale-[0.99]"
-          >
-            <LogOut className="h-4 w-4" aria-hidden="true" />
-            Sign out
-          </button>
-        </form>
-      </main>
+      <SettingsClient
+        userEmail={user.email ?? ""}
+        initialCurrencyCode={currencyCode}
+        initialThemePreference={themePreference}
+        pushConfigured={isPushConfigured()}
+        vapidPublicKey={getPublicVapidKey()}
+        initialSubscriptionCount={subscriptionsResult.count ?? 0}
+      />
 
       <BottomNav />
     </div>
