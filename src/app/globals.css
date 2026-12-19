@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f6f7f9;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #eef1f5;
+  --border-subtle: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --accent-primary: #1d4ed8;
+  --accent-primary-hover: #1e40af;
+  --aib-brand: #7c3aed;
+  --revolut-brand: #0f172a;
+  --semantic-positive: #15803d;
+  --semantic-positive-bg: #dcfce7;
+  --semantic-warning: #b45309;
+  --semantic-warning-bg: #fef3c7;
+  --semantic-danger: #dc2626;
+  --semantic-danger-bg: #fee2e2;
+  color-scheme: light;
+}
+
+.dark {
+  --bg-canvas: #090d16;
+  --bg-surface: #131a29;
+  --bg-surface-subtle: #1e293b;
+  --border-subtle: #283548;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-primary: #3b82f6;
+  --accent-primary-hover: #2563eb;
+  --aib-brand: #a78bfa;
+  --revolut-brand: #e2e8f0;
+  --semantic-positive: #4ade80;
+  --semantic-positive-bg: #052e16;
+  --semantic-warning: #fbbf24;
+  --semantic-warning-bg: #451a03;
+  --semantic-danger: #f87171;
+  --semantic-danger-bg: #450a0a;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --bg-canvas: #090d16;
+    --bg-surface: #131a29;
+    --bg-surface-subtle: #1e293b;
+    --border-subtle: #283548;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-primary: #3b82f6;
+    --accent-primary-hover: #2563eb;
+    --aib-brand: #a78bfa;
+    --revolut-brand: #e2e8f0;
+    --semantic-positive: #4ade80;
+    --semantic-positive-bg: #052e16;
+    --semantic-warning: #fbbf24;
+    --semantic-warning-bg: #451a03;
+    --semantic-danger: #f87171;
+    --semantic-danger-bg: #450a0a;
+    color-scheme: dark;
+  }
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Text",
+    "Inter",
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Prevent iOS Safari auto-zoom on form field focus */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.pl-safe {
+  padding-left: env(safe-area-inset-left);
+}
+
+.pr-safe {
+  padding-right: env(safe-area-inset-right);
+}
