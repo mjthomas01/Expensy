@@ -88,3 +88,56 @@
 - **Tests:** Added `tests/unit/reminders.test.ts` (9 tests) and `tests/unit/chat.test.ts` (12 tests).
 - **Verified:** `npx tsc --noEmit` (pass), `npm run lint` (pass), `npm run test` (10 files, 102/102 tests pass: 91 unit + 11 real PostgreSQL integration), `npm run build` (pass, zero warnings/errors; `/chat` 7.12 kB, `/settings` 6.6 kB).
 - **Caveat / Next Step:** Configure `GEMINI_API_KEY`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, and `CRON_SECRET` in `.env.local` / Vercel before live end-to-end chat and push delivery testing. Next: **Phase 8** (Final QA, iOS Polish & Free Deployment Verification).
+
+### 2026-12-19 — Phase 8 Completed (Final QA, iOS Polish & Free Deployment Checklist)
+- **PRD Sections 1–15 & Out-of-Scope Audit:**
+  - Verified exact 14 default categories totaling `83000` cents (€830.00) in `supabase/migrations/0001_schema_and_rls.sql`, with `first_log_plan_prompt_pending = true` only on `AIB loan` and `Car insurance` and zero invented personal data.
+  - Verified combined account total stays hidden until both AIB & Revolut are initialized (`YourAccountsCard.tsx`), floating **`+ Add expense`** button hides across all 10 modal/sheet states (`HomeWorkspace.tsx`), `ExpenseFormSheet` focuses Amount & switches title to `Edit expense`, confirmed Petrol Split override links to a specific Petrol fill-up with zero account charge, FIFO `paid_for_me` + repaid-overflow locks & reversals, `Owed` per-person `[Name] paid for me` + explicit AIB/Revolut repayment choice + Undo, hidden `Savings` collapsed by default & strictly excluded from `src/lib/queries/summary.ts` (which selects `user_share_cents` only and never queries savings tables), all 3 charts with tap-to-filter & `Same days` / `Full month` toggle, Chat hard refusal for monthly summaries, and Thursday/Monday reminder rules.
+  - Verified **zero** Out-of-Scope features exist (no payday checklist, receipt-photo scanning, CSV/Excel export, Open Banking, monthly summary in chat/push, or contacting friends).
+  - Verified **zero** `ANON_KEY` / `SERVICE_ROLE_KEY` references in code/docs (only explicit prohibition notes here), **zero** `: any` / `as any` / `@ts-ignore` / empty `catch {}` in `src/`, and **zero** leftover `Phase N` UI copy.
+  - Verified all 8 required env var keys are present in `.env.local`.
+- **iOS PWA Polish Audit:**
+  - Verified `public/manifest.json` (`standalone`, portrait, `Expensy`) and valid PNG headers/dimensions: `apple-touch-icon.png` (`180x180`, 1673 B), `icon-192.png` (`192x192`, 1740 B), `icon-512.png` (`512x512`, 5171 B).
+  - Verified `src/middleware.ts` excludes `manifest.json`, `sw.js`, and `icons/*`; `public/sw.js` handles `push` & `notificationclick` with `event.waitUntil` and zero financial API caching.
+  - Verified all 36 `<input>` / `<select>` / `<textarea>` controls render at `>=16px` (both explicit `text-[16px]` classes and global `globals.css` `input, select, textarea { font-size: 16px; }`), preventing iOS Safari auto-zoom.
+  - Verified `env(safe-area-inset-top)` / `env(safe-area-inset-bottom)` across headers, `BottomNav`, `FloatingAddButton`, chat composer (`bottom-[calc(64px+env(safe-area-inset-bottom))]`), and all sheets/modals.
+  - Verified `vercel.json` schedule `"30 8 * * *"` (once daily UTC = valid on **Vercel Hobby Free Tier**).
+- **Fixes Applied During Audit:**
+  1. **`HomeWorkspace.tsx`:** Added one-shot `useRef` guard (`handledDeepLinkKeyRef`) so saving an entry opened via a Chat receipt / push notification deep-link (`?editExpense=`, `?editPetrolSplit=`, `?editSalary=`, `?editTransfer=`, `?salaryPrompt=1`, `?editPlan=1`) no longer re-opens the modal on `router.refresh()`.
+  2. **`SettingsClient.tsx`:** Registered `/sw.js` with `{ scope: "/", updateViaCache: "none" }` so iOS Safari picks up updated service workers promptly across deploys.
+  3. Removed unused dead file `src/components/layout/PlaceholderTabPage.tsx`.
+- **Regression Suite Verified:** `npx tsc --noEmit` (pass, 0 errors), `npm run lint` (pass, 0 errors/warnings), `npm run test` (**10 files, 102/102 tests pass**: 91 unit + 11 real PostgreSQL integration), `npm run build` (pass, 0 errors/warnings; `/`, `/owed`, `/summary`, `/chat`, `/settings`, `/login`, and all 5 API routes compiled cleanly).
+
+#### Free Deployment Checklist (€0/Month)
+1. **Supabase Setup (Free Tier):**
+   - Push schema & atomic RPC migrations:
+     - `supabase/migrations/0001_schema_and_rls.sql`
+     - `supabase/migrations/0002_financial_rpcs.sql`
+     (via `npx supabase db push` when linked, or run in order inside Supabase SQL Editor).
+   - Confirm your single user exists in **Supabase Authentication → Users** matching `ALLOWED_USER_EMAIL`.
+   - Disable public open signups if desired (app middleware/login also strictly locks access to `ALLOWED_USER_EMAIL`).
+   - Under **Authentication → URL Configuration**:
+     - **Site URL:** `https://<your-vercel-domain>.vercel.app`
+     - **Redirect URLs:** add `https://<your-vercel-domain>.vercel.app/auth/callback` (and `http://localhost:3000/auth/callback` for local testing).
+2. **Generate Keys (once, if not already set):**
+   - VAPID keys: `npx web-push generate-vapid-keys`
+   - Cron secret: random 32+ byte hex/base64 string (e.g., `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`).
+   - Gemini API key: free tier key from Google AI Studio.
+3. **Vercel Environment Variables (Production + Preview):**
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+   - `SUPABASE_SECRET_KEY`
+   - `ALLOWED_USER_EMAIL`
+   - `GEMINI_API_KEY`
+   - `NEXT_PUBLIC_VAPID_PUBLIC_KEY`
+   - `VAPID_PRIVATE_KEY`
+   - `CRON_SECRET`
+   *(Never use legacy `ANON_KEY` or `SERVICE_ROLE_KEY`. VAPID subject is automatically derived as `mailto:${ALLOWED_USER_EMAIL}`.)*
+4. **Vercel Cron Verification (Hobby Free Tier):**
+   - `vercel.json` schedules `/api/cron/reminders` daily at `30 8 * * *` (08:30 UTC — 08:30 GMT / 09:30 IST in `Europe/Dublin`).
+   - Verify dry-run with `Authorization: Bearer <CRON_SECRET>` against `https://<your-vercel-domain>.vercel.app/api/cron/reminders?dryRun=1`.
+5. **iPhone Live Verification (iOS 16.4+):**
+   - Open `https://<your-vercel-domain>.vercel.app` in **Safari** → tap **Share** → **Add to Home Screen**.
+   - Launch **Expensy** from the Home Screen icon (standalone full-screen mode) and sign in.
+   - Open **Settings → iOS Push Notifications → Enable push notifications**, then tap **Send test notification** to verify lock-screen delivery.
+   - Smoke-test: set AIB & Revolut balances (confirm Combined total appears only after both are set), tap `+ Add expense` (confirm Amount focuses without Safari zoom and FAB hides), and test a natural-language entry in **Chat** plus a monthly summary request (confirm polite redirect to **Summary**).

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, X } from "lucide-react";
 import { BalanceEditModal } from "@/components/accounts/BalanceEditModal";
@@ -123,39 +123,56 @@ export function HomeWorkspace({
   const [editingSavingsEntry, setEditingSavingsEntry] =
     useState<SavingsEntry | null>(null);
 
-  useEffect(() => {
-    if (openEditPlanInitially) {
-      setIsEditPlanOpen(true);
-    }
-  }, [openEditPlanInitially]);
+  // One-shot guard so saving/refreshing after a deep-link never re-opens the modal.
+  const handledDeepLinkKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
+    const key = [
+      openEditPlanInitially ? "plan" : "",
+      openSalaryPromptInitially ? "salaryPrompt" : "",
+      initialEditExpenseId ? `exp:${initialEditExpenseId}` : "",
+      initialEditPetrolSplitId ? `ps:${initialEditPetrolSplitId}` : "",
+      initialEditSalaryId ? `sal:${initialEditSalaryId}` : "",
+      initialEditTransferId ? `tr:${initialEditTransferId}` : "",
+    ]
+      .filter(Boolean)
+      .join("|");
+
+    if (!key || handledDeepLinkKeyRef.current === key) {
+      return;
+    }
+
+    if (openEditPlanInitially) {
+      handledDeepLinkKeyRef.current = key;
+      setIsEditPlanOpen(true);
+      return;
+    }
+
     if (openSalaryPromptInitially && !data.hasLoggedDueThursdaySalary) {
+      handledDeepLinkKeyRef.current = key;
       setEditingSalary(null);
       setSalaryDefaultDateOverride(data.dueThursdayDate);
       setIsSalaryModalOpen(true);
+      return;
     }
-  }, [
-    openSalaryPromptInitially,
-    data.hasLoggedDueThursdaySalary,
-    data.dueThursdayDate,
-  ]);
 
-  useEffect(() => {
     if (initialEditExpenseId) {
       const target = data.expenses.find((exp) => exp.id === initialEditExpenseId);
       if (target) {
+        handledDeepLinkKeyRef.current = key;
         setEditingExpense(target);
         setIsExpenseFormOpen(true);
       }
       return;
     }
+
     if (initialEditPetrolSplitId) {
       for (const detail of Object.values(data.expenseDetails)) {
         const split = detail.petrolSplits.find(
           (ps) => ps.id === initialEditPetrolSplitId,
         );
         if (split) {
+          handledDeepLinkKeyRef.current = key;
           setEditingPetrolSplit(split);
           setPetrolInitialExpenseId(split.petrolExpenseId);
           setIsPetrolSplitOpen(true);
@@ -164,27 +181,35 @@ export function HomeWorkspace({
       }
       return;
     }
+
     if (initialEditSalaryId) {
       const target = data.salaryEntries.find(
         (sal) => sal.id === initialEditSalaryId,
       );
       if (target) {
+        handledDeepLinkKeyRef.current = key;
         setEditingSalary(target);
         setSalaryDefaultDateOverride(null);
         setIsSalaryModalOpen(true);
       }
       return;
     }
+
     if (initialEditTransferId) {
       const target = data.transfers.find(
         (tr) => tr.id === initialEditTransferId,
       );
       if (target) {
+        handledDeepLinkKeyRef.current = key;
         setEditingTransfer(target);
         setIsTransferModalOpen(true);
       }
     }
   }, [
+    openEditPlanInitially,
+    openSalaryPromptInitially,
+    data.hasLoggedDueThursdaySalary,
+    data.dueThursdayDate,
     initialEditExpenseId,
     initialEditPetrolSplitId,
     initialEditSalaryId,

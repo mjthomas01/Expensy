@@ -101,7 +101,7 @@ Work strictly **one phase at a time** in order. Complete every acceptance criter
 ---
 
 ## Phase 8: Final QA, iOS Polish & Free Deployment Verification
-- [ ] Run full regression suite (`tsc`, `lint`, unit + integrity tests, production `next build`).
-- [ ] Audit against every item in `docs/PRD.md` Sections 1–15 (including verifying none of the Out of Scope items exist).
-- [ ] Verify iOS Safari PWA installability (Add to Home Screen, full-screen standalone mode, keyboard focus without Safari zoom, FAB hiding on form open, Web Push delivery).
-- [ ] Document environment variables (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `ALLOWED_USER_EMAIL`, `GEMINI_API_KEY`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `CRON_SECRET`) and free deployment steps in `docs/MEMORY.md`.
+- [x] Run full regression suite (`tsc`, `lint`, unit + integrity tests, production `next build`).
+- [x] Audit against every item in `docs/PRD.md` Sections 1–15 (including verifying none of the Out of Scope items exist).
+- [x] Verify iOS Safari PWA installability (Add to Home Screen, full-screen standalone mode, keyboard focus without Safari zoom, FAB hiding on form open, Web Push delivery).
+- [x] Document environment variables (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `ALLOWED_USER_EMAIL`, `GEMINI_API_KEY`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `CRON_SECRET`) and free deployment steps in `docs/MEMORY.md`.
