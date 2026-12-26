@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, X } from "lucide-react";
+import Link from "next/link";
+import { CheckCircle2, Settings, X } from "lucide-react";
 import { BalanceEditModal } from "@/components/accounts/BalanceEditModal";
 import { YourAccountsCard } from "@/components/accounts/YourAccountsCard";
 import {
@@ -49,6 +50,7 @@ import type {
 
 interface HomeWorkspaceProps {
   data: HomePageData;
+  userDisplayName?: string;
   openEditPlanInitially?: boolean;
   openSalaryPromptInitially?: boolean;
   initialCategoryFilterId?: string | null;
@@ -60,6 +62,7 @@ interface HomeWorkspaceProps {
 
 export function HomeWorkspace({
   data,
+  userDisplayName = "Melvin",
   openEditPlanInitially = false,
   openSalaryPromptInitially = false,
   initialCategoryFilterId = null,
@@ -317,14 +320,40 @@ export function HomeWorkspace({
     isSavingsGoalModalOpen ||
     isSavingsEntryModalOpen;
 
+  const displayInitial =
+    userDisplayName.trim().charAt(0).toUpperCase() || "M";
+
   return (
     <div className="min-h-dvh bg-[var(--bg-canvas)]">
-      <MonthNavigator
-        selectedMonthKey={data.selectedMonthKey}
-        currentMonthKey={data.currentMonthKey}
-        onSelectMonth={handleSelectMonth}
-        isNavigating={isNavigating}
-      />
+      <header className="sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--header-bg)] pt-[env(safe-area-inset-top)] backdrop-blur-xl">
+        <div className="mx-auto flex h-[64px] w-full max-w-[480px] items-center justify-between gap-3 px-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <div
+              aria-hidden="true"
+              className="font-display flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-2xl bg-[#201F1F] text-[19px] font-extrabold text-[#CEF62E] shadow-sm dark:border dark:border-white/10 dark:bg-[#2A2929]"
+            >
+              {displayInitial}
+            </div>
+            <div className="min-w-0">
+              <p className="text-[13px] font-medium leading-tight text-[var(--text-secondary)]">
+                Hello,
+              </p>
+              <h1 className="font-display truncate text-[20px] font-extrabold leading-tight tracking-tight text-[var(--text-primary)]">
+                {userDisplayName}
+              </h1>
+            </div>
+          </div>
+
+          <Link
+            href="/settings"
+            prefetch={true}
+            aria-label="Settings"
+            className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] active:scale-[0.95]"
+          >
+            <Settings className="h-5 w-5" aria-hidden="true" />
+          </Link>
+        </div>
+      </header>
 
       <main className="mx-auto flex w-full max-w-[480px] flex-col gap-4 px-4 pb-[calc(140px+env(safe-area-inset-bottom))] pt-4">
         {data.schemaNotPushed ? (
@@ -400,6 +429,14 @@ export function HomeWorkspace({
           onEditAccount={(accountId) => setBalanceAccountId(accountId)}
         />
 
+        <MonthNavigator
+          variant="pill"
+          selectedMonthKey={data.selectedMonthKey}
+          currentMonthKey={data.currentMonthKey}
+          onSelectMonth={handleSelectMonth}
+          isNavigating={isNavigating}
+        />
+
         {showThursdayPrompt ? (
           <ThursdayPromptBanner
             dueThursdayDate={data.dueThursdayDate}
@@ -445,7 +482,6 @@ export function HomeWorkspace({
             setEditingPetrolSplit(petrolSplit);
             setIsPetrolSplitOpen(true);
           }}
-          onDeleted={refreshData}
         />
 
         <SalaryAndTransfersSection

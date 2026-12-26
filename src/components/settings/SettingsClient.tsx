@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  AlertTriangle,
   Bell,
   BellOff,
   CheckCircle2,
@@ -16,8 +17,10 @@ import {
   SlidersHorizontal,
   Smartphone,
   Sun,
+  Trash2,
 } from "lucide-react";
 import { signOut } from "@/app/login/actions";
+import { ResetDataModal } from "@/components/settings/ResetDataModal";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { CurrencyCode, ThemePreference } from "@/types/database";
@@ -102,6 +105,9 @@ export function SettingsClient({
   const [testBusy, setTestBusy] = useState(false);
   const [pushMessage, setPushMessage] = useState<string | null>(null);
   const [pushError, setPushError] = useState<string | null>(null);
+
+  const [isResetModalOpen, setIsResetModalOpen] = useState(false);
+  const [resetNotice, setResetNotice] = useState<string | null>(null);
 
   // Sync DB theme preference into ThemeProvider on initial load.
   useEffect(() => {
@@ -688,12 +694,64 @@ export function SettingsClient({
       <form action={signOut}>
         <button
           type="submit"
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 text-[15px] font-semibold text-[var(--semantic-danger)] transition hover:bg-[var(--semantic-danger-bg)] active:scale-[0.99]"
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 text-[15px] font-semibold text-[var(--text-primary)] transition hover:bg-[var(--bg-surface-subtle)] active:scale-[0.99]"
         >
           <LogOut className="h-4 w-4" aria-hidden="true" />
           Sign out
         </button>
       </form>
+
+      {/* Danger zone */}
+      <section
+        aria-label="Danger zone"
+        className="rounded-2xl border border-[var(--semantic-danger)]/30 bg-[var(--bg-surface)] p-4"
+      >
+        <div className="flex items-center gap-2">
+          <AlertTriangle
+            className="h-4 w-4 shrink-0 text-[var(--semantic-danger)]"
+            aria-hidden="true"
+          />
+          <h2 className="font-display text-[16px] font-bold text-[var(--semantic-danger)]">
+            Danger zone
+          </h2>
+        </div>
+        <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+          Clears all expenses, splits, petrol splits, debts, repayments, salary,
+          transfers, hidden savings, goals, balances, and custom categories,
+          then restores the 14 default categories (€830 plan). Your login,
+          currency, theme, and iOS push notifications stay intact.
+        </p>
+
+        {resetNotice ? (
+          <div
+            role="status"
+            className="mt-3 flex items-center gap-2 rounded-xl bg-[var(--semantic-positive-bg)] px-3 py-2.5 text-[13px] font-semibold text-[var(--semantic-positive)]"
+          >
+            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{resetNotice}</span>
+          </div>
+        ) : null}
+
+        <button
+          type="button"
+          onClick={() => setIsResetModalOpen(true)}
+          className="mt-3.5 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--semantic-danger)]/45 bg-[var(--semantic-danger-bg)]/50 px-4 text-[15px] font-semibold text-[var(--semantic-danger)] transition hover:bg-[var(--semantic-danger-bg)] active:scale-[0.98]"
+        >
+          <Trash2 className="h-4 w-4" aria-hidden="true" />
+          Reset all data
+        </button>
+      </section>
+
+      <ResetDataModal
+        isOpen={isResetModalOpen}
+        onClose={() => setIsResetModalOpen(false)}
+        onResetComplete={() => {
+          setIsResetModalOpen(false);
+          setResetNotice("All data erased. Returning to Home…");
+          router.push("/");
+          router.refresh();
+        }}
+      />
     </main>
   );
 }

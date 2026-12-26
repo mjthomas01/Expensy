@@ -89,6 +89,8 @@
 
 ## 6. Key Component Rules
 - **Floating `"+ Add expense"` Button (FAB):** `#CEF62E` background with `#201F1F` bold text/icon, subtle shadow, anchored bottom-right above safe area, completely hidden whenever any modal/sheet is open.
+- **Home Greeting & Month Pill (`/`):** Top bar shows a `44px × 44px` `rounded-2xl` monogram avatar (`#201F1F` / `#2A2929` with `#CEF62E` initial), two-line greeting (`Hello,` + bold display name), and Settings button. `< Month Year >` sits in a compact pill bar directly below the Hero Accounts card and above *Against your plan* (while staying at the top on `/summary`).
+- **Expenses Cards (`ExpenseList.tsx`):** Stacked `rounded-[20px]` tappable cards with soft pastel category tints in Light mode (`#E2F9EC`, `#E4F0FE`, `#F4FBD6`, `#EAF7DC`, `#F0F1EC`) and subtle dark washes (`rgba(..., 0.10–0.12)`) in Dark mode. Whole card taps to open `ExpenseFormSheet` (which holds Edit + inline-confirmed Delete). Attached Petrol splits appear as compact tappable sub-rows beneath their parent Petrol card.
 - **Against Your Plan (Home):** Lists only categories with **at least one expense entry logged** in the viewed month (keeping overall monthly plan totals, remaining, daily average, pace, and *Edit plan* calculated against the full plan). Shows a compact `"No category spending logged yet this month"` empty state when empty.
 - **Chat Bubbles (`/chat`):** User bubbles in `#CEF62E` with `#201F1F` text; assistant bubbles in `#201F1F` (Dark) / `#FFFFFF` (Light) with Sky Blue (`#61A4F4` / `#2563EB`) accents.
 - **Charts (`/summary`):** Recharts series, gridlines, and tooltips matched to Dark/Light tokens.

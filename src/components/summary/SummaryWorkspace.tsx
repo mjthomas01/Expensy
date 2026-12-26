@@ -212,6 +212,16 @@ export function SummaryWorkspace({ data }: SummaryWorkspaceProps) {
           </section>
         ) : null}
 
+        {/* Category breakdown chart pinned at top of /summary */}
+        <CategoryPieChart
+          rows={biggestCategories}
+          totalSpentCents={planSummary.totalSpentCents}
+          currencyCode={data.currencyCode}
+          selectedMonthKey={data.selectedMonthKey}
+          currentMonthKey={data.currentMonthKey}
+          isDark={isDark}
+        />
+
         {/* Subtitle & Comparison Window Toggle */}
         <div className="flex flex-col gap-2.5">
           <div>
@@ -267,15 +277,6 @@ export function SummaryWorkspace({ data }: SummaryWorkspaceProps) {
           salarySummary={salarySummary}
           liveOwedToYouCents={data.liveOwedToYouCents}
           liveYouOweCents={data.liveYouOweCents}
-        />
-
-        <CategoryPieChart
-          rows={biggestCategories}
-          totalSpentCents={planSummary.totalSpentCents}
-          currencyCode={data.currencyCode}
-          selectedMonthKey={data.selectedMonthKey}
-          currentMonthKey={data.currentMonthKey}
-          isDark={isDark}
         />
 
         <PrevMonthBarChart

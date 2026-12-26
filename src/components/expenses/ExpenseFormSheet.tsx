@@ -1182,7 +1182,7 @@ export function ExpenseFormSheet({
                     type="button"
                     disabled={busy}
                     onClick={() => setConfirmDelete(false)}
-                    className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-[14px] font-semibold text-[var(--text-primary)] transition hover:bg-[var(--bg-surface-subtle)]"
+                    className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-[var(--bg-surface-subtle)] px-3 text-[14px] font-semibold text-[var(--text-primary)] transition hover:opacity-90 active:scale-[0.98]"
                   >
                     Cancel
                   </button>
@@ -1190,7 +1190,7 @@ export function ExpenseFormSheet({
                     type="button"
                     disabled={busy}
                     onClick={handleDelete}
-                    className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--semantic-danger)] px-3 text-[14px] font-semibold text-white transition hover:opacity-90 disabled:opacity-60"
+                    className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--semantic-danger)] px-3 text-[14px] font-semibold text-white transition hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
                   >
                     {isDeleting ? (
                       <>
@@ -1213,7 +1213,7 @@ export function ExpenseFormSheet({
                   type="button"
                   disabled={busy}
                   onClick={() => setConfirmDelete(true)}
-                  className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-transparent px-4 text-[14px] font-semibold text-[var(--semantic-danger)] transition hover:bg-[var(--semantic-danger-bg)]"
+                  className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--semantic-danger)]/30 bg-[var(--semantic-danger-bg)]/50 px-4 text-[14px] font-semibold text-[var(--semantic-danger)] transition hover:bg-[var(--semantic-danger-bg)] active:scale-[0.98]"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                   Delete expense

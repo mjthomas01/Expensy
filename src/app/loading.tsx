@@ -4,13 +4,15 @@ export default function HomeLoading() {
   return (
     <div className="min-h-dvh bg-[var(--bg-canvas)]">
       <header className="sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--header-bg)] pt-[env(safe-area-inset-top)] backdrop-blur-xl">
-        <div className="mx-auto flex h-[56px] w-full max-w-[480px] items-center justify-between gap-2 px-3">
-          <div className="skeleton-pulse h-9 w-9 rounded-xl" />
-          <div className="skeleton-pulse h-6 w-36 rounded-lg" />
-          <div className="flex items-center gap-2">
-            <div className="skeleton-pulse h-9 w-9 rounded-xl" />
-            <div className="skeleton-pulse h-10 w-10 rounded-xl" />
+        <div className="mx-auto flex h-[64px] w-full max-w-[480px] items-center justify-between gap-3 px-4">
+          <div className="flex items-center gap-3">
+            <div className="skeleton-pulse h-[44px] w-[44px] rounded-2xl" />
+            <div className="space-y-1.5">
+              <div className="skeleton-pulse h-3 w-12 rounded-full" />
+              <div className="skeleton-pulse h-5 w-24 rounded-lg" />
+            </div>
           </div>
+          <div className="skeleton-pulse h-[44px] w-[44px] rounded-xl" />
         </div>
       </header>
 
@@ -33,6 +35,9 @@ export default function HomeLoading() {
             <div className="h-[80px] rounded-2xl bg-[#2A2929]" />
           </div>
         </div>
+
+        {/* Compact month navigator pill skeleton */}
+        <div className="skeleton-pulse h-[50px] w-full rounded-2xl" />
 
         {/* Against your plan skeleton */}
         <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
