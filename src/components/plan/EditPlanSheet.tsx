@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Loader2, Plus, X } from "lucide-react";
+import { CategoryIcon } from "@/components/ui/CategoryIcon";
+import { SheetHandle } from "@/components/ui/SheetHandle";
 import {
   CURRENCY_SYMBOLS,
   centsToInputString,
@@ -157,7 +159,7 @@ export function EditPlanSheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center"
+      className="animate-backdrop-in fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-[2px] sm:items-center"
       role="dialog"
       aria-modal="true"
       aria-labelledby="edit-plan-title"
@@ -167,12 +169,13 @@ export function EditPlanSheet({
         }
       }}
     >
-      <div className="flex max-h-[90dvh] w-full max-w-[480px] flex-col rounded-t-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl sm:rounded-3xl">
-        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-3">
+      <div className="animate-sheet-up flex max-h-[90dvh] w-full max-w-[480px] flex-col rounded-t-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl sm:rounded-3xl">
+        <SheetHandle />
+        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-4 pb-3 pt-2">
           <div>
             <h2
               id="edit-plan-title"
-              className="text-[18px] font-bold text-[var(--text-primary)]"
+              className="font-display text-[19px] font-bold text-[var(--text-primary)]"
             >
               Edit monthly plan
             </h2>
@@ -193,28 +196,29 @@ export function EditPlanSheet({
 
         <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
           <div className="flex-1 overflow-y-auto px-4 py-3">
-            <div className="mb-3 flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-3">
+            <div className="mb-3 flex items-center justify-between rounded-2xl bg-[var(--bg-surface-subtle)] px-4 py-3">
               <span className="text-[14px] font-semibold text-[var(--text-secondary)]">
                 Plan total
               </span>
-              <span className="tabular-nums text-[22px] font-bold text-[var(--text-primary)]">
+              <span className="font-display tabular-nums text-[24px] font-extrabold text-[var(--text-primary)]">
                 {formatCents(liveTotalCents, currencyCode)}
               </span>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="divide-y divide-[var(--border-subtle)]">
               {categories.map((cat) => {
                 const isInvalid = invalidCategoryIds.has(cat.id);
                 return (
                   <div
                     key={cat.id}
-                    className="flex items-center justify-between gap-3"
+                    className="flex items-center justify-between gap-3 py-2.5"
                   >
                     <label
                       htmlFor={`plan-${cat.id}`}
-                      className="min-w-0 flex-1 truncate text-[15px] font-medium text-[var(--text-primary)]"
+                      className="flex min-w-0 flex-1 items-center gap-2.5 text-[15px] font-medium text-[var(--text-primary)]"
                     >
-                      {cat.name}
+                      <CategoryIcon slug={cat.slug} name={cat.name} size="sm" />
+                      <span className="truncate">{cat.name}</span>
                     </label>
                     <div className="relative w-[132px] shrink-0">
                       <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[15px] font-semibold text-[var(--text-secondary)]">
@@ -234,10 +238,10 @@ export function EditPlanSheet({
                           setError(null);
                         }}
                         placeholder="0"
-                        className={`tabular-nums h-[44px] w-full rounded-xl border bg-[var(--bg-canvas)] pl-7 pr-3 text-right text-[16px] font-semibold text-[var(--text-primary)] outline-none transition focus:border-[var(--accent-primary)] ${
+                        className={`tabular-nums h-[44px] w-full rounded-xl border bg-[var(--bg-surface-subtle)] pl-7 pr-3 text-right text-[16px] font-semibold text-[var(--text-primary)] outline-none transition focus:border-[var(--accent-secondary)] ${
                           isInvalid
                             ? "border-[var(--semantic-danger)]"
-                            : "border-[var(--border-subtle)]"
+                            : "border-transparent"
                         }`}
                       />
                     </div>
@@ -252,7 +256,7 @@ export function EditPlanSheet({
                 onClose();
                 onOpenAddCategory();
               }}
-              className="mt-4 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 text-[14px] font-semibold text-[var(--accent-primary)] transition hover:border-[var(--accent-primary)]"
+              className="mt-4 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]/60 px-4 text-[14px] font-semibold text-[var(--accent-text)] transition hover:opacity-90 active:scale-[0.98]"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               Add category
@@ -268,11 +272,11 @@ export function EditPlanSheet({
             ) : null}
           </div>
 
-          <div className="border-t border-[var(--border-subtle)] px-4 pb-[calc(16px+env(safe-area-inset-bottom))] pt-3 sm:pb-4">
+          <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 pb-[calc(16px+env(safe-area-inset-bottom))] pt-3 sm:pb-4">
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 text-[15px] font-semibold text-white transition hover:bg-[var(--accent-primary-hover)] active:scale-[0.99] disabled:opacity-60"
+              className="font-display flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 text-[15px] font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-primary-hover)] active:scale-[0.98] disabled:opacity-60"
             >
               {isSubmitting ? (
                 <>

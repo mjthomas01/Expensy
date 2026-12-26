@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
+import { CategoryIcon } from "@/components/ui/CategoryIcon";
 import { formatCents } from "@/lib/money";
 import {
   buildFilteredHomeHref,
@@ -23,6 +24,7 @@ interface CategoryPieChartProps {
 
 interface PieDatum {
   categoryId: string;
+  slug: string;
   name: string;
   value: number;
   sharePercent: number;
@@ -80,6 +82,7 @@ export function CategoryPieChart({
 
   const chartData: PieDatum[] = rows.map((row) => ({
     categoryId: row.category.id,
+    slug: row.category.slug,
     name: row.category.name,
     value: row.spentCents,
     sharePercent: row.sharePercent,
@@ -97,7 +100,7 @@ export function CategoryPieChart({
       aria-label="Spending by category chart"
       className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
     >
-      <h2 className="text-[16px] font-semibold text-[var(--text-primary)]">
+      <h2 className="font-display text-[17px] font-bold text-[var(--text-primary)]">
         Spending by category
       </h2>
       <p className="mt-0.5 text-[12px] text-[var(--text-muted)]">
@@ -128,7 +131,7 @@ export function CategoryPieChart({
                     innerRadius={62}
                     outerRadius={94}
                     paddingAngle={chartData.length > 1 ? 2 : 0}
-                    stroke={isDark ? "#131A29" : "#FFFFFF"}
+                    stroke={isDark ? "#201F1F" : "#FFFFFF"}
                     strokeWidth={2}
                     onClick={(_, index) => {
                       const entry = chartData[index];
@@ -157,7 +160,7 @@ export function CategoryPieChart({
               <span className="text-[11px] font-medium text-[var(--text-secondary)]">
                 Own spending
               </span>
-              <span className="tabular-nums text-[19px] font-bold leading-tight text-[var(--text-primary)]">
+              <span className="font-display tabular-nums text-[20px] font-extrabold leading-tight text-[var(--text-primary)]">
                 {formatCents(totalSpentCents, currencyCode)}
               </span>
             </div>
@@ -178,8 +181,13 @@ export function CategoryPieChart({
                   className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl px-2.5 py-2 transition hover:bg-[var(--bg-surface-subtle)] active:scale-[0.99]"
                 >
                   <span className="flex min-w-0 items-center gap-2">
+                    <CategoryIcon
+                      slug={entry.slug}
+                      name={entry.name}
+                      size="sm"
+                    />
                     <span
-                      className="h-3 w-3 shrink-0 rounded-full"
+                      className="h-2.5 w-2.5 shrink-0 rounded-full"
                       style={{ backgroundColor: entry.color }}
                       aria-hidden="true"
                     />

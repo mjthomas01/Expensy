@@ -166,9 +166,9 @@ export function OwedWorkspace({ data }: OwedWorkspaceProps) {
 
   return (
     <div className="min-h-dvh bg-[var(--bg-canvas)]">
-      <header className="sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/95 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--header-bg)] pt-[env(safe-area-inset-top)] backdrop-blur-xl">
         <div className="mx-auto flex h-[56px] w-full max-w-[480px] items-center justify-between px-4">
-          <h1 className="text-[20px] font-bold text-[var(--text-primary)]">
+          <h1 className="font-display text-[20px] font-bold text-[var(--text-primary)]">
             Owed
           </h1>
           <div className="flex items-center gap-2">
@@ -178,15 +178,16 @@ export function OwedWorkspace({ data }: OwedWorkspaceProps) {
                 setEditingManualDebt(null);
                 setIsManualModalOpen(true);
               }}
-              className="flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-[13px] font-semibold text-[var(--accent-primary)] transition hover:border-[var(--accent-primary)]/50 active:scale-95"
+              className="flex min-h-[40px] items-center gap-1 rounded-xl bg-[var(--bg-surface-subtle)] px-3 text-[13px] font-semibold text-[var(--accent-text)] transition hover:opacity-90 active:scale-[0.97]"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               Manual
             </button>
             <Link
               href="/settings"
+              prefetch={true}
               aria-label="Settings"
-              className="flex h-[44px] w-[44px] items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+              className="flex h-[44px] w-[44px] items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] active:scale-[0.95]"
             >
               <Settings className="h-5 w-5" aria-hidden="true" />
             </Link>
@@ -347,7 +348,7 @@ export function OwedWorkspace({ data }: OwedWorkspaceProps) {
                 setEditingManualDebt(null);
                 setIsManualModalOpen(true);
               }}
-              className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-4 text-[14px] font-semibold text-white transition hover:bg-[var(--accent-primary-hover)]"
+              className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-4 font-display text-[14px] font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-primary-hover)] active:scale-[0.98]"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               Add manual entry
@@ -377,7 +378,7 @@ export function OwedWorkspace({ data }: OwedWorkspaceProps) {
                   id={`person-${summary.person.id}`}
                   className={`rounded-2xl border bg-[var(--bg-surface)] p-4 ${
                     isHighlighted
-                      ? "border-[var(--accent-primary)] ring-2 ring-[var(--accent-primary)]/20"
+                      ? "border-[var(--accent-secondary)] ring-2 ring-[var(--accent-secondary)]/20"
                       : "border-[var(--border-subtle)]"
                   }`}
                 >
@@ -424,7 +425,7 @@ export function OwedWorkspace({ data }: OwedWorkspaceProps) {
                           setPaidForMePersonId(summary.person.id);
                           setIsPaidForMeOpen(true);
                         }}
-                        className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-[13px] font-semibold text-[var(--text-primary)] transition hover:border-[var(--accent-primary)]/50"
+                        className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-[var(--bg-surface-subtle)] px-3 text-[13px] font-semibold text-[var(--text-primary)] transition hover:opacity-90 active:scale-[0.98]"
                       >
                         {summary.person.name} paid for me
                       </button>
@@ -443,7 +444,7 @@ export function OwedWorkspace({ data }: OwedWorkspaceProps) {
                             unpaidCount,
                           })
                         }
-                        className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-[var(--accent-primary)] px-3 text-[13px] font-semibold text-white transition hover:bg-[var(--accent-primary-hover)]"
+                        className="font-display flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-[var(--accent-primary)] px-3 text-[13px] font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-primary-hover)] active:scale-[0.98]"
                       >
                         Mark all paid
                       </button>
@@ -541,7 +542,7 @@ export function OwedWorkspace({ data }: OwedWorkspaceProps) {
                                     remainingCents: view.remainingCents,
                                   })
                                 }
-                                className="flex min-h-[40px] items-center rounded-xl bg-[var(--bg-surface-subtle)] px-3 text-[12px] font-semibold text-[var(--accent-primary)] transition hover:opacity-90"
+                                className="flex min-h-[40px] items-center rounded-xl bg-[var(--bg-surface-subtle)] px-3 text-[12px] font-semibold text-[var(--accent-text)] transition hover:opacity-90 active:scale-[0.98]"
                               >
                                 Mark paid
                               </button>

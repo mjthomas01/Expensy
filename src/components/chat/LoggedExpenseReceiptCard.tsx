@@ -102,7 +102,7 @@ export function LoggedExpenseReceiptCard({
 
         <div className="shrink-0 text-right tabular-nums">
           <p
-            className={`text-[18px] font-bold text-[var(--text-primary)] ${
+            className={`font-display text-[19px] font-bold text-[var(--text-primary)] ${
               isUndone ? "line-through opacity-70" : ""
             }`}
           >
@@ -178,7 +178,7 @@ export function LoggedExpenseReceiptCard({
         <div className="mt-3 grid grid-cols-2 gap-2">
           <Link
             href={receipt.editHref}
-            className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 text-[14px] font-semibold text-[var(--text-primary)] transition hover:opacity-90"
+            className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[var(--accent-secondary-bg)] px-3 text-[14px] font-semibold text-[var(--accent-secondary)] transition hover:opacity-90 active:scale-[0.98]"
           >
             <Pencil className="h-4 w-4" aria-hidden="true" />
             Edit
@@ -187,7 +187,7 @@ export function LoggedExpenseReceiptCard({
             type="button"
             disabled={receipt.undoing}
             onClick={() => onUndo(receipt)}
-            className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-[14px] font-semibold text-[var(--semantic-danger)] transition hover:bg-[var(--semantic-danger-bg)] disabled:opacity-60"
+            className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[var(--bg-surface-subtle)] px-3 text-[14px] font-semibold text-[var(--semantic-danger)] transition hover:bg-[var(--semantic-danger-bg)] active:scale-[0.98] disabled:opacity-60"
           >
             <Undo2 className="h-4 w-4" aria-hidden="true" />
             {receipt.undoing ? "Undoing…" : "Undo"}

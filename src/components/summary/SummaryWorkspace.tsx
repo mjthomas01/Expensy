@@ -230,9 +230,9 @@ export function SummaryWorkspace({ data }: SummaryWorkspaceProps) {
                 type="button"
                 aria-pressed={comparisonMode === "same_days"}
                 onClick={() => setComparisonMode("same_days")}
-                className={`min-h-[44px] rounded-xl px-3 text-[14px] font-semibold transition ${
+                className={`min-h-[44px] rounded-xl px-3 text-[14px] font-semibold transition active:scale-[0.98] ${
                   comparisonMode === "same_days"
-                    ? "bg-[var(--accent-primary)] text-white shadow-sm"
+                    ? "bg-[var(--accent-primary)] text-[var(--accent-ink)] shadow-sm"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
@@ -242,9 +242,9 @@ export function SummaryWorkspace({ data }: SummaryWorkspaceProps) {
                 type="button"
                 aria-pressed={comparisonMode === "full_month"}
                 onClick={() => setComparisonMode("full_month")}
-                className={`min-h-[44px] rounded-xl px-3 text-[14px] font-semibold transition ${
+                className={`min-h-[44px] rounded-xl px-3 text-[14px] font-semibold transition active:scale-[0.98] ${
                   comparisonMode === "full_month"
-                    ? "bg-[var(--accent-primary)] text-white shadow-sm"
+                    ? "bg-[var(--accent-primary)] text-[var(--accent-ink)] shadow-sm"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >

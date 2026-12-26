@@ -47,7 +47,7 @@ function CustomTrendTooltip({
       <p className="text-[13px] font-semibold text-[var(--text-primary)]">
         {point.fullLabel}
       </p>
-      <p className="tabular-nums mt-0.5 text-[14px] font-bold text-[var(--accent-primary)]">
+      <p className="font-display tabular-nums mt-0.5 text-[15px] font-bold text-[var(--accent-text)]">
         {formatCents(point.spentCents, currencyCode)}
       </p>
       {totalPlannedCents > 0 ? (
@@ -121,11 +121,11 @@ export function SixMonthTrendChart({
   }, []);
 
   const hasAnySpending = points.some((p) => p.spentCents > 0);
-  const accentColor = isDark ? "#3B82F6" : "#1D4ED8";
-  const surfaceColor = isDark ? "#131A29" : "#FFFFFF";
-  const gridColor = isDark ? "#283548" : "#E2E8F0";
-  const tickColor = isDark ? "#94A3B8" : "#475569";
-  const planLineColor = isDark ? "#FBBF24" : "#B45309";
+  const accentColor = isDark ? "#CEF62E" : "#201F1F";
+  const surfaceColor = isDark ? "#201F1F" : "#FFFFFF";
+  const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(32,31,31,0.08)";
+  const tickColor = isDark ? "#A1A1AA" : "#5C5B5B";
+  const planLineColor = isDark ? "#61A4F4" : "#2563EB";
   const currencySymbol = CURRENCY_SYMBOLS[currencyCode];
 
   return (
@@ -135,7 +135,7 @@ export function SixMonthTrendChart({
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h2 className="text-[16px] font-semibold text-[var(--text-primary)]">
+          <h2 className="font-display text-[17px] font-bold text-[var(--text-primary)]">
             6-month trend
           </h2>
           <p className="mt-0.5 text-[12px] text-[var(--text-muted)]">

@@ -9,6 +9,7 @@ import {
   TrendingUp,
   Wallet,
 } from "lucide-react";
+import { CategoryIcon } from "@/components/ui/CategoryIcon";
 import { formatCents } from "@/lib/money";
 import type { OverallPlanSummary } from "@/lib/plan";
 import {
@@ -118,7 +119,7 @@ export function MonthlySummaryCards({
             <p className="text-[13px] font-medium text-[var(--text-secondary)]">
               Own spending vs. plan
             </p>
-            <p className="tabular-nums mt-1 text-[28px] font-bold leading-tight text-[var(--text-primary)]">
+            <p className="font-display tabular-nums mt-1 text-[30px] font-extrabold leading-tight text-[var(--text-primary)]">
               {formatCents(planSummary.totalSpentCents, currencyCode)}
             </p>
           </div>
@@ -182,7 +183,7 @@ export function MonthlySummaryCards({
           </span>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-3 rounded-xl bg-[var(--bg-canvas)] p-3">
+        <div className="mt-3 grid grid-cols-2 gap-3 rounded-xl bg-[var(--bg-surface-subtle)] p-3">
           <div>
             <p className="text-[12px] text-[var(--text-secondary)]">
               {comparisonWindow.currentShortLabel}
@@ -243,7 +244,7 @@ export function MonthlySummaryCards({
           </div>
           <Link
             href="/owed"
-            className="inline-flex min-h-[36px] items-center gap-0.5 text-[13px] font-semibold text-[var(--accent-primary)] hover:underline"
+            className="inline-flex min-h-[36px] items-center gap-0.5 text-[13px] font-semibold text-[var(--accent-secondary)] hover:underline"
           >
             View all
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -253,13 +254,13 @@ export function MonthlySummaryCards({
         <div className="grid grid-cols-2 gap-3">
           <Link
             href="/owed?tab=owed_to_you"
-            className="flex min-h-[64px] flex-col justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2.5 transition hover:border-[var(--accent-primary)]/40"
+            className="flex min-h-[68px] flex-col justify-center rounded-xl bg-[var(--bg-surface-subtle)] px-3.5 py-2.5 transition hover:opacity-90 active:scale-[0.98]"
           >
             <span className="text-[12px] font-medium text-[var(--text-secondary)]">
               Owed to you
             </span>
             <span
-              className={`tabular-nums mt-0.5 text-[17px] font-bold ${
+              className={`font-display tabular-nums mt-0.5 text-[18px] font-bold ${
                 liveOwedToYouCents > 0
                   ? "text-[var(--semantic-positive)]"
                   : "text-[var(--text-primary)]"
@@ -271,13 +272,13 @@ export function MonthlySummaryCards({
 
           <Link
             href="/owed?tab=you_owe"
-            className="flex min-h-[64px] flex-col justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2.5 transition hover:border-[var(--accent-primary)]/40"
+            className="flex min-h-[68px] flex-col justify-center rounded-xl bg-[var(--bg-surface-subtle)] px-3.5 py-2.5 transition hover:opacity-90 active:scale-[0.98]"
           >
             <span className="text-[12px] font-medium text-[var(--text-secondary)]">
               You owe
             </span>
             <span
-              className={`tabular-nums mt-0.5 text-[17px] font-bold ${
+              className={`font-display tabular-nums mt-0.5 text-[18px] font-bold ${
                 liveYouOweCents > 0
                   ? "text-[var(--semantic-danger)]"
                   : "text-[var(--text-primary)]"
@@ -294,7 +295,7 @@ export function MonthlySummaryCards({
         aria-label="Biggest categories"
         className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
       >
-        <h2 className="text-[16px] font-semibold text-[var(--text-primary)]">
+        <h2 className="font-display text-[17px] font-bold text-[var(--text-primary)]">
           Biggest categories
         </h2>
         <p className="mt-0.5 text-[12px] text-[var(--text-muted)]">
@@ -302,7 +303,7 @@ export function MonthlySummaryCards({
         </p>
 
         {biggestCategories.length === 0 ? (
-          <p className="mt-3 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-5 text-center text-[13px] text-[var(--text-secondary)]">
+          <p className="mt-3 rounded-xl bg-[var(--bg-surface-subtle)]/60 px-3 py-5 text-center text-[13px] text-[var(--text-secondary)]">
             No own spending logged in this month yet.
           </p>
         ) : (
@@ -315,14 +316,19 @@ export function MonthlySummaryCards({
                     currentMonthKey,
                     row.category.id,
                   )}
-                  className="flex min-h-[48px] items-center justify-between gap-3 py-2.5 transition hover:opacity-85 active:scale-[0.99]"
+                  className="flex min-h-[54px] items-center justify-between gap-3 py-2.5 transition hover:opacity-85 active:scale-[0.98]"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="tabular-nums w-5 shrink-0 text-[12px] font-semibold text-[var(--text-muted)]">
+                    <span className="tabular-nums w-4 shrink-0 text-[12px] font-semibold text-[var(--text-muted)]">
                       {idx + 1}
                     </span>
+                    <CategoryIcon
+                      slug={row.category.slug}
+                      name={row.category.name}
+                      size="sm"
+                    />
                     <span
-                      className="h-3 w-3 shrink-0 rounded-full"
+                      className="h-2.5 w-2.5 shrink-0 rounded-full"
                       style={{
                         backgroundColor: getCategoryColor(
                           row.categoryIndex,
@@ -373,7 +379,7 @@ export function MonthlySummaryCards({
         aria-label="Categories that changed most"
         className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
       >
-        <h2 className="text-[16px] font-semibold text-[var(--text-primary)]">
+        <h2 className="font-display text-[17px] font-bold text-[var(--text-primary)]">
           Changed most
         </h2>
         <p className="mt-0.5 text-[12px] text-[var(--text-muted)]">
@@ -381,7 +387,7 @@ export function MonthlySummaryCards({
         </p>
 
         {mostChangedCategories.length === 0 ? (
-          <p className="mt-3 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-5 text-center text-[13px] text-[var(--text-secondary)]">
+          <p className="mt-3 rounded-xl bg-[var(--bg-surface-subtle)]/60 px-3 py-5 text-center text-[13px] text-[var(--text-secondary)]">
             No category changes compared to the previous window yet.
           </p>
         ) : (
@@ -396,28 +402,14 @@ export function MonthlySummaryCards({
                       currentMonthKey,
                       row.category.id,
                     )}
-                    className="flex min-h-[48px] items-center justify-between gap-3 py-2.5 transition hover:opacity-85 active:scale-[0.99]"
+                    className="flex min-h-[54px] items-center justify-between gap-3 py-2.5 transition hover:opacity-85 active:scale-[0.98]"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <span
-                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
-                          isUp
-                            ? "bg-[var(--semantic-danger-bg)] text-[var(--semantic-danger)]"
-                            : "bg-[var(--semantic-positive-bg)] text-[var(--semantic-positive)]"
-                        }`}
-                      >
-                        {isUp ? (
-                          <TrendingUp
-                            className="h-3.5 w-3.5"
-                            aria-hidden="true"
-                          />
-                        ) : (
-                          <TrendingDown
-                            className="h-3.5 w-3.5"
-                            aria-hidden="true"
-                          />
-                        )}
-                      </span>
+                      <CategoryIcon
+                        slug={row.category.slug}
+                        name={row.category.name}
+                        size="sm"
+                      />
                       <div className="min-w-0">
                         <p className="truncate text-[15px] font-medium text-[var(--text-primary)]">
                           {row.category.name}
@@ -431,12 +423,17 @@ export function MonthlySummaryCards({
                     <div className="flex shrink-0 items-center gap-1.5">
                       <div className="text-right">
                         <p
-                          className={`tabular-nums text-[14px] font-semibold ${
+                          className={`tabular-nums inline-flex items-center justify-end gap-0.5 text-[14px] font-semibold ${
                             isUp
                               ? "text-[var(--semantic-danger)]"
                               : "text-[var(--semantic-positive)]"
                           }`}
                         >
+                          {isUp ? (
+                            <TrendingUp className="h-3 w-3" aria-hidden="true" />
+                          ) : (
+                            <TrendingDown className="h-3 w-3" aria-hidden="true" />
+                          )}
                           {formatCents(row.deltaCents, currencyCode, {
                             showPlus: true,
                           })}

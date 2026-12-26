@@ -18,12 +18,12 @@ export default async function LoginPage({
 
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center bg-[var(--bg-canvas)] px-4 pb-[calc(24px+env(safe-area-inset-bottom))] pt-[calc(24px+env(safe-area-inset-top))]">
-      <div className="w-full max-w-[400px] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm">
+      <div className="w-full max-w-[400px] rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm">
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent-primary)] text-white shadow-sm">
-            <Wallet className="h-6 w-6" />
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent-primary)] text-[var(--accent-ink)] shadow-sm">
+            <Wallet className="h-6 w-6" strokeWidth={2.2} />
           </div>
-          <h1 className="text-[22px] font-bold tracking-tight text-[var(--text-primary)]">
+          <h1 className="font-display text-[24px] font-extrabold text-[var(--text-primary)]">
             Expensy
           </h1>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">

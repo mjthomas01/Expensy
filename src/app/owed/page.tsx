@@ -12,15 +12,17 @@ interface OwedPageProps {
 
 export default async function OwedPage({ searchParams }: OwedPageProps) {
   const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const [
+    {
+      data: { user },
+    },
+    resolvedParams,
+  ] = await Promise.all([supabase.auth.getUser(), searchParams]);
 
   if (!user || !isAllowedUserEmail(user.email)) {
     redirect("/login");
   }
 
-  const resolvedParams = await searchParams;
   const data = await loadOwedPageData(user.id, resolvedParams);
 
   return <OwedWorkspace data={data} />;

@@ -79,13 +79,16 @@ export function FirstLogPlanPrompt({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center"
+      className="animate-backdrop-in fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-[2px] sm:items-center"
       role="dialog"
       aria-modal="true"
       aria-labelledby="first-log-prompt-title"
     >
-      <div className="w-full max-w-[480px] rounded-t-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 pb-[calc(24px+env(safe-area-inset-bottom))] pt-5 shadow-2xl sm:rounded-3xl sm:pb-6">
-        <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]">
+      <div className="animate-sheet-up w-full max-w-[480px] rounded-t-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 pb-[calc(24px+env(safe-area-inset-bottom))] pt-2.5 shadow-2xl sm:rounded-3xl sm:pb-6 sm:pt-5">
+        <div className="mb-2 flex justify-center sm:hidden" aria-hidden="true">
+          <span className="h-1 w-10 rounded-full bg-[var(--text-muted)]/35" />
+        </div>
+        <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--accent-secondary-bg)] text-[var(--accent-secondary)]">
           <Sparkles className="h-5 w-5" aria-hidden="true" />
         </div>
 
@@ -120,7 +123,7 @@ export function FirstLogPlanPrompt({
             type="button"
             disabled={activeAction !== null}
             onClick={() => handleChoice(true)}
-            className="flex min-h-[52px] w-full flex-col items-center justify-center rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-white transition hover:bg-[var(--accent-primary-hover)] active:scale-[0.99] disabled:opacity-60"
+            className="flex min-h-[52px] w-full flex-col items-center justify-center rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-[var(--accent-ink)] transition hover:bg-[var(--accent-primary-hover)] active:scale-[0.98] disabled:opacity-60"
           >
             {activeAction === "adopt" ? (
               <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />

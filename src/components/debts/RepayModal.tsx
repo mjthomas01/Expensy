@@ -188,7 +188,7 @@ export function RepayModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center"
+      className="animate-backdrop-in fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-[2px] sm:items-center"
       role="dialog"
       aria-modal="true"
       aria-labelledby="repay-modal-title"
@@ -198,7 +198,10 @@ export function RepayModal({
         }
       }}
     >
-      <div className="w-full max-w-[480px] rounded-t-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 pb-[calc(20px+env(safe-area-inset-bottom))] pt-4 shadow-2xl sm:rounded-3xl sm:pb-5">
+      <div className="animate-sheet-up w-full max-w-[480px] rounded-t-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 pb-[calc(20px+env(safe-area-inset-bottom))] pt-2.5 shadow-2xl sm:rounded-3xl sm:pb-5 sm:pt-4">
+        <div className="mb-2 flex justify-center sm:hidden" aria-hidden="true">
+          <span className="h-1 w-10 rounded-full bg-[var(--text-muted)]/35" />
+        </div>
         <div className="mb-3 flex items-center justify-between">
           <div>
             <h2
@@ -248,7 +251,7 @@ export function RepayModal({
                     );
                     setError(null);
                   }}
-                  className="tabular-nums text-[12px] font-semibold text-[var(--accent-primary)] hover:underline"
+                  className="tabular-nums text-[12px] font-semibold text-[var(--accent-secondary)] hover:underline"
                 >
                   Full: {formatCents(maxAmountCents, currencyCode)}
                 </button>
@@ -269,7 +272,7 @@ export function RepayModal({
                     setAmountInput(event.target.value);
                     setError(null);
                   }}
-                  className="tabular-nums h-[56px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] pl-10 pr-4 text-[26px] font-bold text-[var(--text-primary)] outline-none focus:border-[var(--accent-primary)]"
+                  className="tabular-nums h-[56px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] pl-10 pr-4 text-[26px] font-bold text-[var(--text-primary)] outline-none focus:border-[var(--accent-secondary)]"
                 />
               </div>
             </div>
@@ -319,7 +322,7 @@ export function RepayModal({
                     }}
                     className={`flex min-h-[82px] flex-col items-start justify-between rounded-xl border p-3 text-left transition active:scale-[0.98] ${
                       isSelected
-                        ? "border-[var(--accent-primary)] bg-[var(--accent-primary)]/8 ring-1 ring-[var(--accent-primary)]"
+                        ? "border-[var(--accent-secondary)] bg-[var(--accent-secondary-bg)] ring-1 ring-[var(--accent-secondary)]"
                         : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--text-muted)]"
                     }`}
                   >
@@ -337,7 +340,7 @@ export function RepayModal({
                       <span
                         className={`h-4 w-4 rounded-full border-2 ${
                           isSelected
-                            ? "border-[var(--accent-primary)] bg-[var(--accent-primary)]"
+                            ? "border-[var(--accent-secondary)] bg-[var(--accent-secondary)]"
                             : "border-[var(--border-subtle)]"
                         }`}
                         aria-hidden="true"
@@ -388,7 +391,7 @@ export function RepayModal({
           <button
             type="submit"
             disabled={isSubmitting || selectedAccountId === null}
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 text-[15px] font-semibold text-white transition hover:bg-[var(--accent-primary-hover)] active:scale-[0.99] disabled:opacity-50"
+            className="font-display flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 text-[15px] font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-primary-hover)] active:scale-[0.98] disabled:opacity-50"
           >
             {isSubmitting ? (
               <>

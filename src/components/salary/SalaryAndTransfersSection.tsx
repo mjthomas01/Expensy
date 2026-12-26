@@ -71,7 +71,7 @@ export function SalaryAndTransfersSection({
         <button
           type="button"
           onClick={onAddSalary}
-          className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-[14px] font-semibold text-[var(--text-primary)] transition hover:border-[var(--accent-primary)]/50 active:scale-[0.98]"
+          className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[var(--bg-surface-subtle)] px-3 text-[14px] font-semibold text-[var(--text-primary)] transition hover:opacity-90 active:scale-[0.98]"
         >
           <Banknote
             className="h-4 w-4 text-[var(--semantic-positive)]"
@@ -83,10 +83,10 @@ export function SalaryAndTransfersSection({
         <button
           type="button"
           onClick={onAddTransfer}
-          className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-[14px] font-semibold text-[var(--text-primary)] transition hover:border-[var(--accent-primary)]/50 active:scale-[0.98]"
+          className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[var(--bg-surface-subtle)] px-3 text-[14px] font-semibold text-[var(--text-primary)] transition hover:opacity-90 active:scale-[0.98]"
         >
           <ArrowLeftRight
-            className="h-4 w-4 text-[var(--accent-primary)]"
+            className="h-4 w-4 text-[var(--accent-secondary)]"
             aria-hidden="true"
           />
           Transfer
@@ -109,7 +109,7 @@ export function SalaryAndTransfersSection({
                   key={entry.id}
                   type="button"
                   onClick={() => onEditSalary(entry)}
-                  className="flex min-h-[56px] w-full items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2.5 text-left transition hover:border-[var(--accent-primary)]/50 active:scale-[0.99]"
+                  className="flex min-h-[56px] w-full items-center justify-between gap-2 rounded-xl bg-[var(--bg-surface-subtle)]/70 px-3 py-2.5 text-left transition hover:bg-[var(--bg-surface-subtle)] active:scale-[0.98]"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-[14px] font-semibold text-[var(--text-primary)]">
@@ -154,7 +154,7 @@ export function SalaryAndTransfersSection({
                   key={transfer.id}
                   type="button"
                   onClick={() => onEditTransfer(transfer)}
-                  className="flex min-h-[56px] w-full items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2.5 text-left transition hover:border-[var(--accent-primary)]/50 active:scale-[0.99]"
+                  className="flex min-h-[56px] w-full items-center justify-between gap-2 rounded-xl bg-[var(--bg-surface-subtle)]/70 px-3 py-2.5 text-left transition hover:bg-[var(--bg-surface-subtle)] active:scale-[0.98]"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-[14px] font-semibold text-[var(--text-primary)]">

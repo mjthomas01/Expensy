@@ -34,7 +34,7 @@ export function ThursdayPromptBanner({
         </div>
       </div>
 
-      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--semantic-warning)] px-3 py-1.5 text-[12px] font-semibold text-white">
+      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--semantic-warning)] px-3 py-1.5 text-[12px] font-bold text-[#201F1F]">
         Log
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
       </span>

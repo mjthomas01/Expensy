@@ -76,7 +76,7 @@ export function PersonDropdown({
             onChange={(event) =>
               onChange({ mode: "new", name: event.target.value })
             }
-            className={`h-[46px] w-full rounded-xl border bg-[var(--bg-canvas)] px-3 text-[16px] text-[var(--text-primary)] outline-none transition focus:border-[var(--accent-primary)] disabled:opacity-60 ${
+            className={`h-[46px] w-full rounded-xl border bg-[var(--bg-surface-subtle)] px-3 text-[16px] text-[var(--text-primary)] outline-none transition focus:border-[var(--accent-secondary)] disabled:opacity-60 ${
               error
                 ? "border-[var(--semantic-danger)]"
                 : "border-[var(--border-subtle)]"
@@ -87,7 +87,7 @@ export function PersonDropdown({
               type="button"
               disabled={disabled}
               onClick={() => onChange(null)}
-              className="min-h-[32px] text-[13px] font-semibold text-[var(--accent-primary)] hover:underline disabled:opacity-50"
+              className="min-h-[32px] text-[13px] font-semibold text-[var(--accent-secondary)] hover:underline disabled:opacity-50"
             >
               Use an existing name
             </button>
@@ -108,7 +108,7 @@ export function PersonDropdown({
               onChange({ mode: "existing", personId: next });
             }
           }}
-          className={`h-[46px] w-full rounded-xl border bg-[var(--bg-canvas)] px-3 text-[16px] text-[var(--text-primary)] outline-none transition focus:border-[var(--accent-primary)] disabled:opacity-60 ${
+          className={`h-[46px] w-full rounded-xl border bg-[var(--bg-surface-subtle)] px-3 text-[16px] text-[var(--text-primary)] outline-none transition focus:border-[var(--accent-secondary)] disabled:opacity-60 ${
             error
               ? "border-[var(--semantic-danger)]"
               : "border-[var(--border-subtle)]"

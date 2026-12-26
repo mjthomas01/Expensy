@@ -165,7 +165,7 @@ export function AddCategoryModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center"
+      className="animate-backdrop-in fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-[2px] sm:items-center"
       role="dialog"
       aria-modal="true"
       aria-labelledby="add-category-title"
@@ -175,7 +175,10 @@ export function AddCategoryModal({
         }
       }}
     >
-      <div className="w-full max-w-[480px] rounded-t-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 pb-[calc(20px+env(safe-area-inset-bottom))] pt-4 shadow-2xl sm:rounded-3xl sm:pb-5">
+      <div className="animate-sheet-up w-full max-w-[480px] rounded-t-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 pb-[calc(20px+env(safe-area-inset-bottom))] pt-2.5 shadow-2xl sm:rounded-3xl sm:pb-5 sm:pt-4">
+        <div className="mb-2 flex justify-center sm:hidden" aria-hidden="true">
+          <span className="h-1 w-10 rounded-full bg-[var(--text-muted)]/35" />
+        </div>
         <div className="mb-4 flex items-center justify-between">
           <div>
             <h2
@@ -271,7 +274,7 @@ export function AddCategoryModal({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 text-[15px] font-semibold text-white transition hover:bg-[var(--accent-primary-hover)] active:scale-[0.99] disabled:opacity-60"
+            className="font-display flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 text-[15px] font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-primary-hover)] active:scale-[0.98] disabled:opacity-60"
           >
             {isSubmitting ? (
               <>

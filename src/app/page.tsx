@@ -12,15 +12,17 @@ interface HomePageProps {
 
 export default async function HomePage({ searchParams }: HomePageProps) {
   const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const [
+    {
+      data: { user },
+    },
+    resolvedParams,
+  ] = await Promise.all([supabase.auth.getUser(), searchParams]);
 
   if (!user || !isAllowedUserEmail(user.email)) {
     redirect("/login");
   }
 
-  const resolvedParams = await searchParams;
   const data = await loadHomePageData(
     user.id,
     user.email ?? "",

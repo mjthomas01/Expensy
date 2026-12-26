@@ -508,7 +508,7 @@ export function SettingsClient({
           className="flex min-h-[56px] items-center justify-between px-4 py-3 transition hover:bg-[var(--bg-surface-subtle)]"
         >
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--bg-surface-subtle)] text-[var(--accent-primary)]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--bg-surface-subtle)] text-[var(--accent-text)]">
               <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
             </div>
             <div>
@@ -582,7 +582,7 @@ export function SettingsClient({
               />
             ) : (
               <Smartphone
-                className="h-4 w-4 text-[var(--accent-primary)]"
+                className="h-4 w-4 text-[var(--accent-secondary)]"
                 aria-hidden="true"
               />
             )}
@@ -655,7 +655,7 @@ export function SettingsClient({
               type="button"
               disabled={pushBusy}
               onClick={() => void handleEnablePush()}
-              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 text-[15px] font-semibold text-white transition hover:bg-[var(--accent-primary-hover)] disabled:opacity-60"
+              className="font-display flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 text-[15px] font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-primary-hover)] active:scale-[0.98] disabled:opacity-60"
             >
               <Bell className="h-4 w-4" aria-hidden="true" />
               {pushBusy ? "Enabling…" : "Enable push notifications"}

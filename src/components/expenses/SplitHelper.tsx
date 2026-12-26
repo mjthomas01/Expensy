@@ -361,7 +361,7 @@ export function SplitHelper({
                 placeholder="0.00"
                 value={personalAmount}
                 onChange={(event) => handlePersonalChange(event.target.value)}
-                className="tabular-nums h-[46px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-8 pr-2.5 text-[16px] font-semibold text-[var(--text-primary)] outline-none focus:border-[var(--accent-primary)]"
+                className="tabular-nums h-[46px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-8 pr-2.5 text-[16px] font-semibold text-[var(--text-primary)] outline-none focus:border-[var(--accent-secondary)]"
               />
             </div>
           </div>
@@ -384,7 +384,7 @@ export function SplitHelper({
                 placeholder="0.00"
                 value={commonAmount}
                 onChange={(event) => onCommonAmountChange(event.target.value)}
-                className="tabular-nums h-[46px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-8 pr-2.5 text-[16px] font-semibold text-[var(--text-primary)] outline-none focus:border-[var(--accent-primary)]"
+                className="tabular-nums h-[46px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-8 pr-2.5 text-[16px] font-semibold text-[var(--text-primary)] outline-none focus:border-[var(--accent-secondary)]"
               />
             </div>
           </div>
@@ -402,7 +402,7 @@ export function SplitHelper({
               type="button"
               disabled={disabled}
               onClick={handleApplyEqualSplit}
-              className="min-h-[32px] text-[12px] font-semibold text-[var(--accent-primary)] hover:underline"
+              className="min-h-[32px] text-[12px] font-semibold text-[var(--accent-secondary)] hover:underline"
             >
               Split equally
             </button>
@@ -451,7 +451,7 @@ export function SplitHelper({
                     onChange={(event) =>
                       handleRowAmountChange(row.key, event.target.value)
                     }
-                    className="tabular-nums h-[46px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] pl-7 pr-2 text-right text-[16px] font-semibold text-[var(--text-primary)] outline-none focus:border-[var(--accent-primary)]"
+                    className="tabular-nums h-[46px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] pl-7 pr-2 text-right text-[16px] font-semibold text-[var(--text-primary)] outline-none focus:border-[var(--accent-secondary)]"
                   />
                 </div>
               ) : (
@@ -481,7 +481,7 @@ export function SplitHelper({
           type="button"
           disabled={disabled}
           onClick={handleAddRow}
-          className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-[13px] font-semibold text-[var(--accent-primary)] transition hover:border-[var(--accent-primary)]"
+          className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-[13px] font-semibold text-[var(--accent-text)] transition hover:opacity-90 active:scale-[0.98]"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           Add another person

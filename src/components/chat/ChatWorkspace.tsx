@@ -217,34 +217,35 @@ export function ChatWorkspace({
 
   return (
     <div className="flex min-h-dvh flex-col bg-[var(--bg-canvas)]">
-      <header className="sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/95 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--header-bg)] pt-[env(safe-area-inset-top)] backdrop-blur-xl">
         <div className="mx-auto flex h-[56px] w-full max-w-[480px] items-center justify-between px-4">
           <div className="flex items-center gap-2">
-            <h1 className="text-[20px] font-bold text-[var(--text-primary)]">
+            <h1 className="font-display text-[20px] font-bold text-[var(--text-primary)]">
               Chat
             </h1>
-            <span className="rounded-full bg-[var(--bg-surface-subtle)] px-2 py-0.5 text-[11px] font-semibold text-[var(--text-secondary)]">
+            <span className="rounded-full bg-[var(--accent-secondary-bg)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-secondary)]">
               Gemini Flash
             </span>
           </div>
           <Link
             href="/settings"
+            prefetch={true}
             aria-label="Settings"
-            className="flex h-[44px] w-[44px] items-center justify-center rounded-xl text-[var(--text-secondary)] transition hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)]"
+            className="flex h-[44px] w-[44px] items-center justify-center rounded-xl text-[var(--text-secondary)] transition hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)] active:scale-[0.95]"
           >
             <Settings className="h-5 w-5" aria-hidden="true" />
           </Link>
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col px-4 pb-[calc(146px+env(safe-area-inset-bottom))] pt-4">
+      <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col px-4 pb-[calc(150px+env(safe-area-inset-bottom))] pt-4">
         {messages.length === 0 ? (
           <div className="flex flex-1 flex-col gap-4">
             <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--bg-surface-subtle)] text-[var(--accent-primary)]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--accent-secondary-bg)] text-[var(--accent-secondary)]">
                 <Sparkles className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h2 className="mt-3 text-[16px] font-semibold text-[var(--text-primary)]">
+              <h2 className="font-display mt-3 text-[17px] font-bold text-[var(--text-primary)]">
                 Log expenses in plain English
               </h2>
               <p className="mt-1 text-[14px] leading-relaxed text-[var(--text-secondary)]">
@@ -253,7 +254,7 @@ export function ChatWorkspace({
                 always stay in the{" "}
                 <Link
                   href="/summary"
-                  className="font-semibold text-[var(--accent-primary)] underline-offset-2 hover:underline"
+                  className="font-semibold text-[var(--accent-secondary)] underline-offset-2 hover:underline"
                 >
                   Summary
                 </Link>{" "}
@@ -298,11 +299,11 @@ export function ChatWorkspace({
                   key={example}
                   type="button"
                   onClick={() => setInputValue(example)}
-                  className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-left text-[14px] text-[var(--text-primary)] transition hover:bg-[var(--bg-surface-subtle)]"
+                  className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-left text-[14px] text-[var(--text-primary)] transition hover:bg-[var(--bg-surface-subtle)] active:scale-[0.98]"
                 >
                   <span>{example}</span>
                   <ArrowRight
-                    className="h-4 w-4 shrink-0 text-[var(--text-muted)]"
+                    className="h-4 w-4 shrink-0 text-[var(--accent-secondary)]"
                     aria-hidden="true"
                   />
                 </button>
@@ -321,7 +322,7 @@ export function ChatWorkspace({
                 <div
                   className={`max-w-[92%] rounded-2xl px-3.5 py-2.5 text-[15px] leading-relaxed ${
                     msg.role === "user"
-                      ? "bg-[var(--accent-primary)] text-white"
+                      ? "bg-[#CEF62E] font-medium text-[#201F1F]"
                       : msg.isError
                         ? "border border-[var(--semantic-danger)]/30 bg-[var(--semantic-danger-bg)] text-[var(--semantic-danger)]"
                         : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
@@ -332,7 +333,7 @@ export function ChatWorkspace({
                   {msg.summaryRedirect ? (
                     <Link
                       href="/summary"
-                      className="mt-2.5 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 text-[14px] font-semibold text-white transition hover:bg-[var(--accent-primary-hover)]"
+                      className="mt-2.5 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--accent-secondary-bg)] px-4 text-[14px] font-semibold text-[var(--accent-secondary)] transition hover:opacity-90 active:scale-[0.98]"
                     >
                       <PieChart className="h-4 w-4" aria-hidden="true" />
                       Open Summary tab
@@ -368,7 +369,7 @@ export function ChatWorkspace({
       {/* Composer anchored cleanly above BottomNav */}
       <form
         onSubmit={handleSubmit}
-        className="fixed bottom-[calc(64px+env(safe-area-inset-bottom))] left-0 right-0 z-20 border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/95 px-3 py-2.5 backdrop-blur-md"
+        className="fixed bottom-[calc(68px+env(safe-area-inset-bottom))] left-0 right-0 z-20 border-t border-[var(--border-subtle)] bg-[var(--header-bg)] px-3 py-2.5 backdrop-blur-xl"
       >
         <div className="mx-auto flex w-full max-w-[480px] items-center gap-2">
           <input
@@ -380,13 +381,13 @@ export function ChatWorkspace({
             autoComplete="off"
             enterKeyHint="send"
             disabled={isSending}
-            className="min-h-[44px] flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 text-[16px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none disabled:opacity-60"
+            className="min-h-[44px] flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 text-[16px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-secondary)] focus:outline-none disabled:opacity-60"
           />
           <button
             type="submit"
             disabled={isSending || inputValue.trim().length === 0}
             aria-label="Send message"
-            className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl bg-[var(--accent-primary)] text-white transition hover:bg-[var(--accent-primary-hover)] disabled:opacity-50"
+            className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl bg-[var(--accent-primary)] text-[var(--accent-ink)] transition hover:bg-[var(--accent-primary-hover)] active:scale-[0.95] disabled:opacity-45"
           >
             <Send className="h-4 w-4" aria-hidden="true" />
           </button>

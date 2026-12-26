@@ -725,7 +725,7 @@ export function ExpenseFormSheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center"
+      className="animate-backdrop-in fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-[2px] sm:items-center"
       role="dialog"
       aria-modal="true"
       aria-labelledby="expense-form-title"
@@ -735,7 +735,10 @@ export function ExpenseFormSheet({
         }
       }}
     >
-      <div className="flex max-h-[92dvh] w-full max-w-[480px] flex-col rounded-t-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl sm:rounded-3xl">
+      <div className="animate-sheet-up flex max-h-[92dvh] w-full max-w-[480px] flex-col rounded-t-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl sm:rounded-3xl">
+        <div className="flex justify-center pt-2.5 sm:hidden" aria-hidden="true">
+          <span className="h-1 w-10 rounded-full bg-[var(--text-muted)]/35" />
+        </div>
         <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-3">
           <h2
             id="expense-form-title"
@@ -852,7 +855,7 @@ export function ExpenseFormSheet({
                     setFieldErrors((prev) => ({ ...prev, amount: "" }));
                     setSplitError(null);
                   }}
-                  className="tabular-nums h-[64px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] pl-11 pr-4 text-[32px] font-bold leading-tight text-[var(--text-primary)] outline-none transition focus:border-[var(--accent-primary)] disabled:opacity-60"
+                  className="tabular-nums h-[64px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] pl-11 pr-4 text-[32px] font-bold leading-tight text-[var(--text-primary)] outline-none transition focus:border-[var(--accent-secondary)] disabled:opacity-60"
                 />
               </div>
               {fieldErrors.amount ? (
@@ -918,7 +921,7 @@ export function ExpenseFormSheet({
                         aria-pressed={isSelected}
                         className={`flex min-h-[82px] flex-col items-start justify-between rounded-xl border p-3 text-left transition active:scale-[0.98] disabled:opacity-60 ${
                           isSelected
-                            ? "border-[var(--accent-primary)] bg-[var(--accent-primary)]/8 ring-1 ring-[var(--accent-primary)]"
+                            ? "border-[var(--accent-secondary)] bg-[var(--accent-secondary-bg)] ring-1 ring-[var(--accent-secondary)]"
                             : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--text-muted)]"
                         }`}
                       >
@@ -936,7 +939,7 @@ export function ExpenseFormSheet({
                           <span
                             className={`h-4 w-4 rounded-full border-2 ${
                               isSelected
-                                ? "border-[var(--accent-primary)] bg-[var(--accent-primary)]"
+                                ? "border-[var(--accent-secondary)] bg-[var(--accent-secondary)]"
                                 : "border-[var(--border-subtle)]"
                             }`}
                             aria-hidden="true"
@@ -1040,7 +1043,7 @@ export function ExpenseFormSheet({
                     setCategoryId(event.target.value);
                     setFieldErrors((prev) => ({ ...prev, categoryId: "" }));
                   }}
-                  className="h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-[16px] text-[var(--text-primary)] outline-none transition focus:border-[var(--accent-primary)] disabled:opacity-60"
+                  className="h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 text-[16px] text-[var(--text-primary)] outline-none transition focus:border-[var(--accent-secondary)] disabled:opacity-60"
                 >
                   {categories.map((cat) => (
                     <option key={cat.id} value={cat.id}>
@@ -1074,7 +1077,7 @@ export function ExpenseFormSheet({
                     setDate(event.target.value);
                     setFieldErrors((prev) => ({ ...prev, date: "" }));
                   }}
-                  className="h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-[16px] text-[var(--text-primary)] outline-none transition focus:border-[var(--accent-primary)] disabled:opacity-60"
+                  className="h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 text-[16px] text-[var(--text-primary)] outline-none transition focus:border-[var(--accent-secondary)] disabled:opacity-60"
                 />
                 {fieldErrors.date ? (
                   <p
@@ -1106,7 +1109,7 @@ export function ExpenseFormSheet({
                   setNote(event.target.value);
                   setFieldErrors((prev) => ({ ...prev, note: "" }));
                 }}
-                className="h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 text-[16px] text-[var(--text-primary)] outline-none transition focus:border-[var(--accent-primary)] disabled:opacity-60"
+                className="h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3.5 text-[16px] text-[var(--text-primary)] outline-none transition focus:border-[var(--accent-secondary)] disabled:opacity-60"
               />
               {fieldErrors.note ? (
                 <p
@@ -1154,7 +1157,7 @@ export function ExpenseFormSheet({
             <button
               type="submit"
               disabled={busy || isLockedOnEdit}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 text-[15px] font-semibold text-white transition hover:bg-[var(--accent-primary-hover)] active:scale-[0.99] disabled:opacity-50"
+              className="font-display flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 text-[15px] font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-primary-hover)] active:scale-[0.98] disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>

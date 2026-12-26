@@ -71,7 +71,7 @@ export function HiddenSavingsSection({
           type="button"
           onClick={() => setIsExpanded((prev) => !prev)}
           aria-expanded={isExpanded}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 text-[13px] font-medium text-[var(--text-secondary)] transition hover:border-[var(--accent-primary)]/40 hover:text-[var(--text-primary)] active:scale-[0.98]"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 text-[13px] font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] active:scale-[0.98]"
         >
           {isExpanded ? (
             <>
@@ -109,7 +109,7 @@ export function HiddenSavingsSection({
             <button
               type="button"
               onClick={() => onAddEntry("opening")}
-              className="flex min-h-[44px] items-center justify-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 text-[13px] font-semibold text-[var(--text-primary)] transition hover:border-[var(--accent-primary)]/50 active:scale-[0.98]"
+              className="flex min-h-[44px] items-center justify-center gap-1 rounded-xl bg-[var(--bg-surface-subtle)] px-2 text-[13px] font-semibold text-[var(--text-primary)] transition hover:opacity-90 active:scale-[0.98]"
             >
               <Landmark className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Opening
@@ -155,7 +155,7 @@ export function HiddenSavingsSection({
                     key={entry.id}
                     type="button"
                     onClick={() => onEditEntry(entry)}
-                    className="flex min-h-[56px] w-full items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2.5 text-left transition hover:border-[var(--accent-primary)]/50 active:scale-[0.99]"
+                    className="flex min-h-[56px] w-full items-center justify-between gap-2 rounded-xl bg-[var(--bg-surface-subtle)]/70 px-3 py-2.5 text-left transition hover:bg-[var(--bg-surface-subtle)] active:scale-[0.98]"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-[14px] font-semibold text-[var(--text-primary)]">

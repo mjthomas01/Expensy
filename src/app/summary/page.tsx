@@ -12,15 +12,17 @@ interface SummaryPageProps {
 
 export default async function SummaryPage({ searchParams }: SummaryPageProps) {
   const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const [
+    {
+      data: { user },
+    },
+    resolvedParams,
+  ] = await Promise.all([supabase.auth.getUser(), searchParams]);
 
   if (!user || !isAllowedUserEmail(user.email)) {
     redirect("/login");
   }
 
-  const resolvedParams = await searchParams;
   const data = await loadSummaryPageData(user.id, resolvedParams.month);
 
   return <SummaryWorkspace data={data} />;

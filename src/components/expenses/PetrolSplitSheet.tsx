@@ -378,7 +378,7 @@ export function PetrolSplitSheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center"
+      className="animate-backdrop-in fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-[2px] sm:items-center"
       role="dialog"
       aria-modal="true"
       aria-labelledby="petrol-split-title"
@@ -388,10 +388,13 @@ export function PetrolSplitSheet({
         }
       }}
     >
-      <div className="flex max-h-[92dvh] w-full max-w-[480px] flex-col rounded-t-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl sm:rounded-3xl">
+      <div className="animate-sheet-up flex max-h-[92dvh] w-full max-w-[480px] flex-col rounded-t-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl sm:rounded-3xl">
+        <div className="flex justify-center pt-2.5 sm:hidden" aria-hidden="true">
+          <span className="h-1 w-10 rounded-full bg-[var(--text-muted)]/35" />
+        </div>
         <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-3">
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--bg-surface-subtle)] text-[var(--accent-text)]">
               <Fuel className="h-4 w-4" aria-hidden="true" />
             </div>
             <h2
@@ -480,7 +483,7 @@ export function PetrolSplitSheet({
                       setPetrolExpenseId(event.target.value);
                       setError(null);
                     }}
-                    className="h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-[16px] text-[var(--text-primary)] outline-none focus:border-[var(--accent-primary)] disabled:opacity-60"
+                    className="h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 text-[16px] text-[var(--text-primary)] outline-none focus:border-[var(--accent-secondary)] disabled:opacity-60"
                   >
                     {petrolExpenseOptions.map((opt) => {
                       const labelNote = opt.expense.note
@@ -592,7 +595,7 @@ export function PetrolSplitSheet({
                               );
                               setError(null);
                             }}
-                            className="tabular-nums h-[46px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-7 pr-2 text-right text-[16px] font-semibold text-[var(--text-primary)] outline-none focus:border-[var(--accent-primary)] disabled:opacity-60"
+                            className="tabular-nums h-[46px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-7 pr-2 text-right text-[16px] font-semibold text-[var(--text-primary)] outline-none focus:border-[var(--accent-secondary)] disabled:opacity-60"
                           />
                         </div>
 
@@ -619,7 +622,7 @@ export function PetrolSplitSheet({
                     type="button"
                     disabled={isLocked}
                     onClick={() => setRows((prev) => [...prev, makeRow()])}
-                    className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-[13px] font-semibold text-[var(--accent-primary)] transition hover:border-[var(--accent-primary)] disabled:opacity-50"
+                    className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]/60 px-3 text-[13px] font-semibold text-[var(--accent-text)] transition hover:opacity-90 active:scale-[0.98] disabled:opacity-50"
                   >
                     <Plus className="h-4 w-4" aria-hidden="true" />
                     Add another person
@@ -644,7 +647,7 @@ export function PetrolSplitSheet({
                         setDate(event.target.value);
                         setError(null);
                       }}
-                      className="h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-[16px] text-[var(--text-primary)] outline-none focus:border-[var(--accent-primary)] disabled:opacity-60"
+                      className="h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 text-[16px] text-[var(--text-primary)] outline-none focus:border-[var(--accent-secondary)] disabled:opacity-60"
                     />
                   </div>
                   <div>
@@ -663,7 +666,7 @@ export function PetrolSplitSheet({
                       placeholder="e.g. Drive to Galway"
                       value={note}
                       onChange={(event) => setNote(event.target.value)}
-                      className="h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-[16px] text-[var(--text-primary)] outline-none focus:border-[var(--accent-primary)] disabled:opacity-60"
+                      className="h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 text-[16px] text-[var(--text-primary)] outline-none focus:border-[var(--accent-secondary)] disabled:opacity-60"
                     />
                   </div>
                 </div>
@@ -697,7 +700,7 @@ export function PetrolSplitSheet({
             <button
               type="submit"
               disabled={busy || isLocked || petrolExpenseOptions.length === 0}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 text-[15px] font-semibold text-white transition hover:bg-[var(--accent-primary-hover)] active:scale-[0.99] disabled:opacity-50"
+              className="font-display flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 text-[15px] font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-primary-hover)] active:scale-[0.98] disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>

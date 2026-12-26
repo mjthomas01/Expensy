@@ -281,6 +281,11 @@ export function HomeWorkspace({
           getMonthDateRange(data.selectedMonthKey).end,
         ));
 
+  const categoryIdsWithEntries = useMemo(
+    () => new Set(data.expenses.map((expense) => expense.category_id)),
+    [data.expenses],
+  );
+
   const showThursdayPrompt =
     data.isCurrentMonth &&
     !data.schemaNotPushed &&
@@ -408,6 +413,7 @@ export function HomeWorkspace({
 
         <AgainstYourPlan
           rows={planRows}
+          categoryIdsWithEntries={categoryIdsWithEntries}
           summary={planSummary}
           currencyCode={data.currencyCode}
           selectedCategoryFilterId={selectedCategoryFilterId}

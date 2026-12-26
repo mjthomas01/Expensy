@@ -40,7 +40,7 @@ export function SavingsGoalCard({
         <button
           type="button"
           onClick={onEditGoal}
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-[13px] font-semibold text-[var(--text-primary)] transition hover:border-[var(--accent-primary)]/50 active:scale-95"
+          className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl bg-[var(--bg-surface)] px-3 text-[13px] font-semibold text-[var(--text-primary)] transition hover:opacity-90 active:scale-[0.96]"
         >
           {goal ? (
             <>
@@ -85,7 +85,7 @@ export function SavingsGoalCard({
               className={`h-full rounded-full transition-all ${
                 summary.goalReached
                   ? "bg-[var(--semantic-positive)]"
-                  : "bg-[var(--accent-primary)]"
+                  : "bg-[var(--accent-secondary)]"
               }`}
               style={{ width: `${summary.progressBarPercent}%` }}
             />

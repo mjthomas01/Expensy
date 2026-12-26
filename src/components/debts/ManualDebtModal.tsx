@@ -223,7 +223,7 @@ export function ManualDebtModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center"
+      className="animate-backdrop-in fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-[2px] sm:items-center"
       role="dialog"
       aria-modal="true"
       aria-labelledby="manual-debt-title"
@@ -233,7 +233,10 @@ export function ManualDebtModal({
         }
       }}
     >
-      <div className="flex max-h-[92dvh] w-full max-w-[480px] flex-col rounded-t-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl sm:rounded-3xl">
+      <div className="animate-sheet-up flex max-h-[92dvh] w-full max-w-[480px] flex-col rounded-t-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl sm:rounded-3xl">
+        <div className="flex justify-center pt-2.5 sm:hidden" aria-hidden="true">
+          <span className="h-1 w-10 rounded-full bg-[var(--text-muted)]/35" />
+        </div>
         <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-3">
           <h2
             id="manual-debt-title"
@@ -341,7 +344,7 @@ export function ManualDebtModal({
                     setAmount(event.target.value);
                     setError(null);
                   }}
-                  className="tabular-nums h-[52px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] pl-10 pr-4 text-[22px] font-bold text-[var(--text-primary)] outline-none focus:border-[var(--accent-primary)] disabled:opacity-60"
+                  className="tabular-nums h-[52px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] pl-10 pr-4 text-[22px] font-bold text-[var(--text-primary)] outline-none focus:border-[var(--accent-secondary)] disabled:opacity-60"
                 />
               </div>
             </div>
@@ -364,7 +367,7 @@ export function ManualDebtModal({
                   setDescription(event.target.value);
                   setError(null);
                 }}
-                className="h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 text-[16px] text-[var(--text-primary)] outline-none focus:border-[var(--accent-primary)] disabled:opacity-60"
+                className="h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3.5 text-[16px] text-[var(--text-primary)] outline-none focus:border-[var(--accent-secondary)] disabled:opacity-60"
               />
             </div>
 
@@ -384,7 +387,7 @@ export function ManualDebtModal({
                   setDate(event.target.value);
                   setError(null);
                 }}
-                className="h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-[16px] text-[var(--text-primary)] outline-none focus:border-[var(--accent-primary)] disabled:opacity-60"
+                className="h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 text-[16px] text-[var(--text-primary)] outline-none focus:border-[var(--accent-secondary)] disabled:opacity-60"
               />
             </div>
 
@@ -402,7 +405,7 @@ export function ManualDebtModal({
             <button
               type="submit"
               disabled={busy || isLocked}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 text-[15px] font-semibold text-white transition hover:bg-[var(--accent-primary-hover)] disabled:opacity-50"
+              className="font-display flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 text-[15px] font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-primary-hover)] active:scale-[0.98] disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>

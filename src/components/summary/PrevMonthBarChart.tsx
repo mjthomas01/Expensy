@@ -107,10 +107,10 @@ export function PrevMonthBarChart({
     setMounted(true);
   }, []);
 
-  const currentColor = isDark ? "#3B82F6" : "#1D4ED8";
-  const previousColor = isDark ? "#475569" : "#94A3B8";
-  const gridColor = isDark ? "#283548" : "#E2E8F0";
-  const tickColor = isDark ? "#94A3B8" : "#475569";
+  const currentColor = isDark ? "#61A4F4" : "#2563EB";
+  const previousColor = isDark ? "#52525B" : "#A1A1AA";
+  const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(32,31,31,0.08)";
+  const tickColor = isDark ? "#A1A1AA" : "#5C5B5B";
   const currencySymbol = CURRENCY_SYMBOLS[currencyCode];
 
   const chartHeight = Math.max(200, rows.length * 52 + 40);
@@ -122,7 +122,7 @@ export function PrevMonthBarChart({
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h2 className="text-[16px] font-semibold text-[var(--text-primary)]">
+          <h2 className="font-display text-[17px] font-bold text-[var(--text-primary)]">
             Compared to last month
           </h2>
           <p className="mt-0.5 text-[12px] text-[var(--text-muted)]">
@@ -202,8 +202,8 @@ export function PrevMonthBarChart({
                   <Tooltip
                     cursor={{
                       fill: isDark
-                        ? "rgba(255, 255, 255, 0.04)"
-                        : "rgba(15, 23, 42, 0.04)",
+                        ? "rgba(255, 255, 255, 0.05)"
+                        : "rgba(32, 31, 31, 0.04)",
                     }}
                     content={
                       <CustomBarTooltip
